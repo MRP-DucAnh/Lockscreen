@@ -11,7 +11,9 @@
         android:layout_gravity="center_vertical"
         android:layout_marginStart="@dimen/size5"
         android:background="@drawable/background_circle_button_selector"
-        android:src="@drawable/ic_back" />
+        android:src="@drawable/ic_back"
+        android:tint="@color/white"
+        />
 
     <TextView
         android:id="@+id/tvTitle"

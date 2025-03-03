@@ -9,6 +9,7 @@ plugins {
     id("com.google.dagger.hilt.android")
     id("org.jetbrains.kotlin.kapt")
     id("kotlin-parcelize")
+    id("kotlin-kapt")
 //    id("com.google.gms.google-services")
 }
 
@@ -17,7 +18,7 @@ plugins {
 //adsConfigProperties.load(FileInputStream(adsConfig))
 
 android {
-    namespace = "com.afica.mediationsound"
+    namespace = "com.afica.wallpaper"
     compileSdk = 34
 
     defaultConfig {
@@ -74,15 +75,15 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "17"
     }
 
     kotlin {
-        jvmToolchain(8)
+        jvmToolchain(17)
     }
 
     lint {
@@ -184,4 +185,23 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.6.2")
 
+//    navigation
+    val nav_version = "2.7.6"
+    implementation("androidx.navigation:navigation-fragment-ktx:$nav_version")
+    implementation("androidx.navigation:navigation-ui-ktx:$nav_version")
+
+    //dot indicator
+    implementation("com.tbuonomo:dotsindicator:5.0")
+
+    // Permission Helper
+    implementation("com.github.fondesa:kpermissions-coroutines:3.5.0")
+
+    //Glide
+    implementation("com.github.bumptech.glide:glide:4.12.0")
+    kapt("com.github.bumptech.glide:compiler:4.12.0")
+}
+
+// Allow references to generated code
+kapt {
+    correctErrorTypes = true
 }
