@@ -2,11 +2,14 @@ package com.afica.wallpaper.component.main
 
 import android.app.Activity
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.adapter.MainPagerAdapter
+import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.wallpapers.WallpapersFragment
 import com.afica.wallpaper.databinding.ActivityMainBinding
 import com.google.android.material.tabs.TabLayoutMediator
@@ -53,11 +56,32 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             }
         }.attach()
 
+        setUpToolBarView()
+
     }
 
 
+    private fun setUpToolBarView(){
+        viewBinding.apply {
+            toolBar.tvTitle.text = getString(R.string.app_name)
+            //change text color ?
+            toolBar.btnRight.visibility = View.VISIBLE
+            toolBar.btnRight.setImageResource(R.drawable.icon_settings)
 
+            toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
+            toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
+        }
 
+        //set Onclick
+        viewBinding.apply {
+            toolBar.btnLeft.setOnClickListener{
+                onBackPressedDispatcher.onBackPressed()
+            }
+            toolBar.btnRight.setOnClickListener {
+                startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
+            }
+        }
+    }
 
 }
 

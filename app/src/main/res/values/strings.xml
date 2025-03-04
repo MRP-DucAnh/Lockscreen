@@ -10,13 +10,7 @@
 
     <string name="search">Search</string>
     <string name="language">Language</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
+
 
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
@@ -54,5 +48,30 @@
         libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
+
+    <!--    Tittle Tool bars-->
+    <string name ="toolbar_title_settings">Settings</string>
+
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">Auto Wallpaper Changer</string>
+    <string name="onboard_title_2">Double Wallpapers</string>
+    <string name="onboard_title_3">All Day Wallpapers</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">Change the wallpaper after certain interval</string>
+    <string name="onboard_desc_2">Unique wallpapers for home screen and lock screen</string>
+    <string name="onboard_desc_3">Wallpapers for every hour of the day</string>
+
+    <!-- Onboarding Button Texts -->
+    <string name="onboard_btn_next">Next</string>
+    <string name="onboard_btn_start">Get Started</string>
+
+<!--    Settings Screen-->
+    <string name="setting_language">Language</string>
+    <string name="setting_ratingus">Rating Us</string>
+    <string name="setting_privacy">Privacy Setting</string>
+    <string name="setting_shareapp">Share App</string>
+    <string name="setting_terms">Terms and Service</string>
 
 </resources>

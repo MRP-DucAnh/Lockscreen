@@ -38,22 +38,13 @@
     android:layout_marginBottom="16dp"
     android:layout_marginHorizontal="16dp"
     >
-    <ImageView
-        android:id="@+id/addToFavoriteBtn"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        app:layout_constraintDimensionRatio="1:1"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:background="@drawable/show_add_btn"
-        />
+
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
-        app:layout_constraintStart_toEndOf="@id/addToFavoriteBtn"
-        app:layout_constraintEnd_toStartOf="@+id/downloadBtn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         android:paddingHorizontal="46dp"
         android:text="Set as"
         android:gravity="center"
@@ -63,17 +54,7 @@
         android:textStyle="bold"
         android:textColor="@color/text_color"
         />
-    <ImageView
-        android:id="@+id/downloadBtn"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        app:layout_constraintDimensionRatio="1:1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:background="@drawable/show_download_btn"
 
-        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 

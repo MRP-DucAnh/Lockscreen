@@ -59,7 +59,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 //                }, adClose = {
 //                    gotoMainScreen()
 //                })
-                gotoMainScreen()
+                goToMainScreen()
             })
         }
         progressAnimator?.start()
