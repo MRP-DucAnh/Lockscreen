@@ -5,6 +5,8 @@ import android.content.Intent
 import androidx.core.animation.addListener
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.MainActivity
+import com.afica.wallpaper.component.main.ui.home.HomeActivity
+import com.afica.wallpaper.component.main.ui.onboard.OnboardActivity
 import com.afica.wallpaper.databinding.ActivitySplashBinding
 import com.afica.wallpaper.utils.SpManager
 import dagger.hilt.android.AndroidEntryPoint
@@ -63,13 +65,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         progressAnimator?.start()
     }
 
-    private fun gotoMainScreen() {
-//        if (spManager.getShowOnBoarding()) {
-//            startActivity(Intent(this, OnBoardingActivity::class.java))
-//            spManager.saveOnBoarding()
-//        } else {
-            startActivity(Intent(this, MainActivity::class.java))
+    private fun goToMainScreen() {
+        if (spManager.getShowOnBoarding()) {
+            startActivity(Intent(this, OnboardActivity::class.java))
+            spManager.saveOnBoarding()
+        } else {
+            startActivity(Intent(this, HomeActivity::class.java))
 //        }
         finish()
     }
+}
 }

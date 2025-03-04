@@ -40,4 +40,13 @@ class SpManager(private val preferences: SharedPreferences) {
             ?: LanguageModel("en", R.drawable.ic_english, R.string.english)
     }
 
+    fun getShowOnBoarding(): Boolean {
+        return preferences.getBoolean(Constant.KEY_SP_SHOW_ONBOARDING, true)
+    }
+
+    fun saveOnBoarding() {
+        preferences.edit().putBoolean(Constant.KEY_SP_SHOW_ONBOARDING, false).apply()
+    }
+
+
 }

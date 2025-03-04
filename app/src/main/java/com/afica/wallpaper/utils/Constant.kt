@@ -2,4 +2,5 @@ package com.afica.wallpaper.utils
 
 object Constant {
     const val KEY_SP_CURRENT_LANGUAGE = "KEY_SP_CURRENT_LANGUAGE"
+    const val KEY_SP_SHOW_ONBOARDING = "key_sp_show_onboarding"
 }
