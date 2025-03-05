@@ -47,7 +47,10 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(){
             }
 
             importLiveBtn.setOnClickListener{
-                startActivity(Intent(this@HomeActivity, MainActivity::class.java))
+                videoPicker.pickVideo { videoPath ->
+                    AppMemmory.currentVideoPath = videoPath
+                    startActivity(Intent(this@HomeActivity, ShowLiveWallpaperActivity::class.java))
+                }
 
             }
 
