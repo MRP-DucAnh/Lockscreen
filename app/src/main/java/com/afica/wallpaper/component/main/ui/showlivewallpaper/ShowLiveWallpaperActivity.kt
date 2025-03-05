@@ -9,6 +9,7 @@ import android.provider.MediaStore
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -18,6 +19,7 @@ import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.showwallpaper.SetAsBottomDialogFragment
 import com.afica.wallpaper.data.database.AppMemmory
 import com.afica.wallpaper.databinding.ActivityShowLiveWallpaperBinding
+import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService
 import com.bumptech.glide.Glide
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
@@ -27,6 +29,9 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
 
     private var player: ExoPlayer? = null
 
+    // Launcher để gọi setToWallPaper
+    private val wallpaperLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ -> }
 
     override fun provideViewBinding(): ActivityShowLiveWallpaperBinding {
         return ActivityShowLiveWallpaperBinding.inflate(layoutInflater)
@@ -35,14 +40,22 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
     override fun initViews() {
         super.initViews()
         setUpToolBarView()
-        var videoPath = AppMemmory.currentVideoPath //content://media/picker/0/com.android.providers.media.photopicker/media/1000016224
+        var videoPath = AppMemmory.currentVideoPath
 
         if (!videoPath.isNullOrEmpty()) {
             initializePlayer(videoPath)
         }
         // handle set on click set as btn
         viewBinding.btnSetAs.setOnClickListener{
-            openSystemLiveWallpaperPreview(AppMemmory.currentVideoPath)
+
+            viewBinding.btnSetAs.setOnClickListener {
+                if (!AppMemmory.currentVideoPath.isNullOrEmpty()) {
+                    VideoLiveWallpaperService.setToWallPaper(this, wallpaperLauncher)
+                } else {
+                    Toast.makeText(this, "Video path is empty", Toast.LENGTH_SHORT).show()
+                }
+            }
+
         }
 
         viewBinding.wallpaperframe.setOnClickListener {
@@ -80,36 +93,6 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
         }
 
         viewBinding.videoWallpaper.player = player
-    }
-
-    /**
-     * Mở hệ thống preview Live Wallpaper với video đã chọn
-     */
-    private fun openSystemLiveWallpaperPreview(videoUri: String) {
-        try {
-            val intent = Intent(Intent.ACTION_SET_WALLPAPER)
-            startActivity(Intent.createChooser(intent, "Chọn ứng dụng để đặt hình nền"))
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Toast.makeText(this, "Không thể mở Live Wallpaper Preview!", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-
-    /**
-     * Lấy đường dẫn thực của video từ URI content://
-     */
-    private fun getRealPathFromUri(uri: Uri): String? {
-        var filePath: String? = null
-        val projection = arrayOf(MediaStore.Video.Media.DATA)
-
-        contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
-            if (cursor.moveToFirst()) {
-                val columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DATA)
-                filePath = cursor.getString(columnIndex)
-            }
-        }
-        return filePath
     }
 
 

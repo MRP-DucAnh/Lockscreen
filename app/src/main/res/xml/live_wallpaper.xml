@@ -1,4 +1,3 @@
 <wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
-    android:thumbnail="@drawable/ic_launcher_background"
-    android:description="@string/app_name"
-    android:settingsActivity=".ui.settings.WallpaperSettingsActivity" />
+    android:settingsActivity=".settings.WallpaperSettingsActivity"
+    android:thumbnail="@drawable/wallpaper_background_loading" />
