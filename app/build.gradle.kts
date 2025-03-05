@@ -200,6 +200,14 @@ dependencies {
     //Glide
     implementation("com.github.bumptech.glide:glide:4.12.0")
     kapt("com.github.bumptech.glide:compiler:4.12.0")
+
+    //UCrop
+    implementation("com.github.yalantis:ucrop:2.2.8")
+
+    //Exo player for smoother video
+    implementation ("com.google.android.exoplayer:exoplayer:2.19.0")
+    implementation ("com.google.android.exoplayer:exoplayer-ui:2.19.0")
+
 }
 
 // Allow references to generated code

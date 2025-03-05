@@ -12,7 +12,12 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.MainActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
+import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperActivity
+import com.afica.wallpaper.component.main.ui.showwallpaper.ShowWallpaperActivity
+import com.afica.wallpaper.data.database.AppMemmory
 import com.afica.wallpaper.databinding.ActivityHomeBinding
+import com.afica.wallpaper.utils.ImagePicker
+import com.afica.wallpaper.utils.VideoPicker
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -21,12 +26,24 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(){
         return ActivityHomeBinding.inflate(layoutInflater)
     }
 
+    private lateinit var imagePicker: ImagePicker
+    private lateinit var videoPicker: VideoPicker
+
+
     override fun initViews() {
         super.initViews()
+
+        // Khởi tạo ImagePicker
+        imagePicker = ImagePicker(this)
+        videoPicker = VideoPicker(this)
+
         viewBinding.apply {
             importBtn.setOnClickListener{
-                startActivity(Intent(this@HomeActivity, MainActivity::class.java))
 
+                imagePicker.pickImage { imagePath ->
+                     AppMemmory.currentImagePath = imagePath
+                    startActivity(Intent(this@HomeActivity, ShowWallpaperActivity::class.java))
+                }
             }
 
             importLiveBtn.setOnClickListener{

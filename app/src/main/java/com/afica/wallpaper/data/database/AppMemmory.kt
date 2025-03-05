@@ -4,4 +4,8 @@ object AppMemmory {
 
     //truyền vị trí của wallpaper đã chọn từ mà home tới màn show
     var currentWallpapersPos: Int = 0
+
+    var currentImagePath: String = ""
+
+    var currentVideoPath: String = ""
 }

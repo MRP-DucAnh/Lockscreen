@@ -50,7 +50,7 @@
     </string>
 
     <!--    Tittle Tool bars-->
-    <string name ="toolbar_title_settings">Settings</string>
+    <string name="toolbar_title_settings">Settings</string>
 
 
     <!-- Onboarding Titles -->
@@ -67,7 +67,7 @@
     <string name="onboard_btn_next">Next</string>
     <string name="onboard_btn_start">Get Started</string>
 
-<!--    Settings Screen-->
+    <!--    Settings Screen-->
     <string name="setting_language">Language</string>
     <string name="setting_ratingus">Rating Us</string>
     <string name="setting_privacy">Privacy Setting</string>
