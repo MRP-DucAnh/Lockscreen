@@ -1,7 +1,9 @@
 package com.afica.wallpaper.base.activity
 
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
@@ -30,7 +32,7 @@ abstract class BaseActivity<V : ViewBinding> : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-//        hideSystemUI()
+        hideSystemUI()
 //        setStatusBarColor(ContextCompat.getColor(this, initStatusBarColor()))
         viewBinding = provideViewBinding()
         setContentView(viewBinding.root)
@@ -124,6 +126,23 @@ abstract class BaseActivity<V : ViewBinding> : AppCompatActivity() {
         window.statusBarColor = color
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = false
+        }
+    }
+
+    private fun hideSystemUI(){
+        // Ẩn thanh trạng thái & thanh điều hướng
+        window.decorView.systemUiVisibility = (
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                        or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        or View.SYSTEM_UI_FLAG_FULLSCREEN
+                        or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                )
+
+        // Yêu cầu thiết bị sử dụng full screen cho notch
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            window.attributes.layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         }
     }
 

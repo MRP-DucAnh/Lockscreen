@@ -73,5 +73,19 @@
     <string name="setting_privacy">Privacy Setting</string>
     <string name="setting_shareapp">Share App</string>
     <string name="setting_terms">Terms and Service</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!--    bottom dialog set as-->
+    <string name="dialog_setas">Set As:</string>
+    <string name="dialog_home">Home Screen</string>
+    <string name="dialog_lock">Lock Screen</string>
+    <string name="dialog_both">Home Screen And Lock Screen</string>
+
+    <!--    preview-->
+    <string name="apply">Apply</string>
+    <string name="preview">Preview</string>
+    <string name="setas">Set as</string>
+
 
 </resources>
