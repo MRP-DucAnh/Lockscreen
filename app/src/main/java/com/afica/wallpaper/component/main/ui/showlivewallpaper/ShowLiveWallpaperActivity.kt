@@ -48,13 +48,13 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
         // handle set on click set as btn
         viewBinding.btnSetAs.setOnClickListener{
 
-            viewBinding.btnSetAs.setOnClickListener {
+
                 if (!AppMemmory.currentVideoPath.isNullOrEmpty()) {
                     VideoLiveWallpaperService.setToWallPaper(this, wallpaperLauncher)
                 } else {
                     Toast.makeText(this, "Video path is empty", Toast.LENGTH_SHORT).show()
                 }
-            }
+
 
         }
 

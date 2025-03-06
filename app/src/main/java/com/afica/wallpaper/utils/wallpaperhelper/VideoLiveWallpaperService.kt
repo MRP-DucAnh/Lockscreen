@@ -4,59 +4,81 @@ import android.app.WallpaperManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.media.MediaPlayer
+import android.net.Uri
 import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
 import androidx.activity.result.ActivityResultLauncher
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
+import com.google.android.exoplayer2.Player
+import com.google.android.exoplayer2.SimpleExoPlayer
+import com.google.android.exoplayer2.source.MediaSource
+import com.google.android.exoplayer2.source.ProgressiveMediaSource
+import com.google.android.exoplayer2.upstream.DefaultDataSource
 import java.io.IOException
 
 class VideoLiveWallpaperService : WallpaperService() {
+
     internal inner class VideoEngine : Engine() {
-        private var mediaPlayer: MediaPlayer? = null
-        private var videoFilePath: String? = null
+        private var exoPlayer: ExoPlayer? = null
+        private var videoUri: Uri? = null
 
         override fun onCreate(surfaceHolder: SurfaceHolder) {
             super.onCreate(surfaceHolder)
-            videoFilePath =
+            // Đọc đường dẫn video từ file hoặc SharedPreferences
+            videoUri = Uri.parse(
                 this@VideoLiveWallpaperService.openFileInput("URL")
                     .bufferedReader().readText()
-
+            )
         }
 
         override fun onSurfaceCreated(holder: SurfaceHolder) {
             super.onSurfaceCreated(holder)
-            mediaPlayer = MediaPlayer().apply {
-                setSurface(holder.surface)
-                setDataSource(videoFilePath)
-                isLooping = true
-                setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING)
-                setVolume(0f, 0f)
+            initializeExoPlayer(holder)
+        }
+
+        private fun initializeExoPlayer(holder: SurfaceHolder) {
+            // Initialize ExoPlayer
+            exoPlayer = ExoPlayer.Builder(this@VideoLiveWallpaperService).build().apply {
+                // Set the surface for video rendering
+                setVideoSurfaceHolder(holder)
+
+                // Create MediaSource from videoUri
+                val dataSourceFactory = DefaultDataSource.Factory(this@VideoLiveWallpaperService)
+                val mediaSource: MediaSource = ProgressiveMediaSource.Factory(dataSourceFactory)
+                    .createMediaSource(MediaItem.fromUri(videoUri!!))
+
+                // Prepare and play the video
+                setMediaSource(mediaSource)
                 prepare()
-                start()
-            }
+                playWhenReady = true
+                repeatMode = Player.REPEAT_MODE_ALL // Loop the video
+                playWhenReady = true  // Tự động phát video
+                }
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
+            super.onVisibilityChanged(visible)
             if (visible) {
-                mediaPlayer!!.start()
+                exoPlayer?.play() // Tiếp tục phát video
             } else {
-                mediaPlayer!!.pause()
+                exoPlayer?.pause() // Tạm dừng video
             }
         }
 
         override fun onSurfaceDestroyed(holder: SurfaceHolder) {
             super.onSurfaceDestroyed(holder)
-            if (mediaPlayer!!.isPlaying) mediaPlayer!!.stop()
-            mediaPlayer?.release()
-            mediaPlayer = null
+            releaseExoPlayer() // Giải phóng ExoPlayer
         }
 
         override fun onDestroy() {
             super.onDestroy()
-            mediaPlayer?.release()
-            mediaPlayer = null
+            releaseExoPlayer() // Giải phóng ExoPlayer
+        }
+
+        private fun releaseExoPlayer() {
+            exoPlayer?.release()
+            exoPlayer = null
         }
     }
 
