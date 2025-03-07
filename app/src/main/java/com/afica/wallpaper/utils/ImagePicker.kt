@@ -1,10 +1,9 @@
 package com.afica.wallpaper.utils
 
-import android.app.Activity
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.PickVisualMediaRequest
@@ -13,32 +12,32 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import com.afica.wallpaper.data.database.AppMemmory
+import com.afica.wallpaper.data.database.AppMemmory.currentImageGalleryPath
 import com.yalantis.ucrop.UCrop
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class ImagePicker {
     private var onImagePickedCallback: ((String) -> Unit)? = null
-    var isFront: Boolean = true
+
 
     private var pickMedia: ActivityResultLauncher<PickVisualMediaRequest>? = null
     private var cropImageResult: ActivityResultLauncher<List<Uri>>? = null
 
     constructor(activity: ComponentActivity) {
-        pickMedia = activity.registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-            handleImagePicked(activity, uri)
-        }
+        pickMedia =
+            activity.registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+                handleImagePicked(activity, uri)
+            }
         cropImageResult = activity.registerForActivityResult(uCropContract) { uri ->
             handleCroppedImage(uri)
         }
     }
 
     constructor(fragment: Fragment) {
-        pickMedia = fragment.registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-            handleImagePicked(fragment.requireContext(), uri)
-        }
+        pickMedia =
+            fragment.registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+                handleImagePicked(fragment.requireContext(), uri)
+            }
         cropImageResult = fragment.registerForActivityResult(uCropContract) { uri ->
             handleCroppedImage(uri)
         }
@@ -53,7 +52,8 @@ class ImagePicker {
         if (uri != null) {
             val file = FileManager.saveImageToExternalDir(uri, context, "jpg")
             val path = file.toString()
-            val output = File(FileManager.directory, "CROP_${System.currentTimeMillis()}.jpg").toUri()
+            val output =
+                File(FileManager.directory, "CROP_${System.currentTimeMillis()}.jpg").toUri()
             cropImageResult?.launch(listOf(uri, output))
         }
     }
@@ -62,6 +62,7 @@ class ImagePicker {
         if (uri != Uri.EMPTY) {
             val path = uri.path ?: ""
             AppMemmory.currentImagePath = path
+            currentImageGalleryPath = path
             onImagePickedCallback?.invoke(path)
         }
     }

@@ -7,5 +7,7 @@ object AppMemmory {
 
     var currentImagePath: String = ""
 
+    var currentImageGalleryPath:String =""
+
     var currentVideoPath: String = ""
 }
