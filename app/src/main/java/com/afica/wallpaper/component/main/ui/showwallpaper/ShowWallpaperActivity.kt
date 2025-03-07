@@ -23,7 +23,6 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.data.database.AppMemmory
-import com.afica.wallpaper.databinding.ActivityShowBinding
 import com.afica.wallpaper.databinding.ActivityShowWallpaperBinding
 import com.afica.wallpaper.utils.shareimg.ImageUtils
 import com.afica.wallpaper.utils.shareimg.ImageUtils.shareImage

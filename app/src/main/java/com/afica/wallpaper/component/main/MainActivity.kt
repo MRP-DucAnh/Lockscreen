@@ -10,7 +10,7 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.adapter.MainPagerAdapter
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
-import com.afica.wallpaper.component.main.ui.wallpapers.WallpapersFragment
+
 import com.afica.wallpaper.databinding.ActivityMainBinding
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
@@ -34,15 +34,8 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     override fun initViews() {
         super.initViews()
 
-        // Truyền danh sách Fragment vào adapter
-        val fragments = listOf(
-            WallpapersFragment(),
-//            VideoWallpapersFragment.newInstance("Abstract"),
-//            FavoritesFragment.newInstance(),
-//            SettingsFragment()
-        )
 
-        adapter = MainPagerAdapter(fragments, supportFragmentManager, lifecycle)
+
         viewBinding.viewPager.adapter = adapter
 
         // Kết nối ViewPager2 với TabLayout

@@ -47,23 +47,11 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
         }
         // handle set on click set as btn
         viewBinding.btnSetAs.setOnClickListener{
-
-
                 if (!AppMemmory.currentVideoPath.isNullOrEmpty()) {
                     VideoLiveWallpaperService.setToWallPaper(this, wallpaperLauncher)
                 } else {
                     Toast.makeText(this, "Video path is empty", Toast.LENGTH_SHORT).show()
                 }
-
-
-        }
-
-        viewBinding.wallpaperframe.setOnClickListener {
-
-        }
-
-        viewBinding.videoWallpaper.apply {
-            // xu ly chay video dua vao currentVideoPath
         }
     }
 
@@ -95,15 +83,10 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
         viewBinding.videoWallpaper.player = player
     }
 
-
-
-
-
     override fun onStop() {
         super.onStop()
         player?.pause()
     }
-
     override fun onDestroy() {
         super.onDestroy()
         player?.release()
