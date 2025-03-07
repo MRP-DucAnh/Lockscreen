@@ -68,6 +68,32 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
         viewBinding.toolBar.btnLeft.setOnClickListener {
             finish()
         }
+
+        viewBinding.toolBar.btnRight.setOnClickListener {
+            // xử lý share video
+            shareVideo()
+        }
+    }
+
+    private fun shareVideo() {
+        // Lấy đường dẫn video hiện tại từ AppMemmory
+        val videoPath = AppMemmory.currentVideoPath
+        // Kiểm tra xem đường dẫn có hợp lệ không
+        if (!videoPath.isNullOrEmpty()) {
+            // Chuyển đổi đường dẫn thành URI
+            val videoUri = Uri.parse(videoPath)
+            // Tạo Intent để chia sẻ video
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "video/*" // Định dạng MIME của nội dung là video
+                putExtra(Intent.EXTRA_STREAM, videoUri)// Đính kèm video vào Intent
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) // Cấp quyền đọc file cho ứng dụng khác
+            }
+            // Hiển thị danh sách ứng dụng có thể xử lý Intent chia sẻ
+            startActivity(Intent.createChooser(shareIntent, "Share video via"))
+        } else {
+            // Hiển thị thông báo nếu không có video để chia sẻ
+            Toast.makeText(this, "No video to share", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun initializePlayer(videoPath: String) {
