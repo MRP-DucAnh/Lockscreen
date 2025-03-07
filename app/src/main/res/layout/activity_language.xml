@@ -3,12 +3,36 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_main"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/background_color"
     android:orientation="vertical">
 
-    <include
-        android:id="@+id/toolBar"
-        layout="@layout/tool_bar" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/tool_bar" />
+
+        <TextView
+            android:id="@+id/doneBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Done"
+            app:layout_constraintTop_toTopOf="@+id/toolBar"
+            app:layout_constraintBottom_toBottomOf="@+id/toolBar"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:background="@drawable/background_btn_blueviolet"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:layout_marginEnd="16dp"
+            android:textColor="@color/black"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -37,26 +61,24 @@
             android:imeOptions="actionDone"
             android:importantForAutofill="no"
             android:inputType="text"
-            android:textColor="@color/gray"
+            android:textColorHint="@color/white"
+            android:textColor="@color/text_color"
             android:textSize="@dimen/size14" />
 
     </LinearLayout>
 
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/size16"
-        android:layout_marginTop="@dimen/size10"
-        app:cardBackgroundColor="@color/white"
-        app:cardCornerRadius="@dimen/size8"
-        app:cardElevation="0dp">
+
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rcl_language"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-    </com.google.android.material.card.MaterialCardView>
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_language"
+            android:layout_marginHorizontal="@dimen/size16"
+            android:layout_marginTop="@dimen/size10"
+            />
+
 
 </LinearLayout>

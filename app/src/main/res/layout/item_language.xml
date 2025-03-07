@@ -17,7 +17,9 @@
         android:id="@+id/container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_gravity="center_vertical">
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/background_item_language"
+        >
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/img_language"
@@ -25,10 +27,12 @@
             android:layout_height="40dp"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_vietnamese"
-            android:visibility="gone"
+
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginHorizontal="16dp"
+            />
 
         <TextView
             android:id="@+id/tv_title_language"
@@ -36,7 +40,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/size16"
             android:text="Vietnamese"
-            android:textColor="@color/black"
+            android:textColor="@color/text_color"
             android:textSize="@dimen/size14"
             app:layout_constraintBottom_toBottomOf="@+id/img_language"
             app:layout_constraintEnd_toStartOf="@+id/sw_language"
