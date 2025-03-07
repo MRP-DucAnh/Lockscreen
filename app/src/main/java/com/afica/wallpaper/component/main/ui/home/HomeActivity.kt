@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.afica.wallpaper.R
@@ -16,6 +17,7 @@ import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaper
 import com.afica.wallpaper.component.main.ui.showwallpaper.ShowWallpaperActivity
 import com.afica.wallpaper.data.database.AppMemmory
 import com.afica.wallpaper.databinding.ActivityHomeBinding
+import com.afica.wallpaper.utils.FileManager
 import com.afica.wallpaper.utils.ImagePicker
 import com.afica.wallpaper.utils.VideoPicker
 import dagger.hilt.android.AndroidEntryPoint
@@ -32,7 +34,8 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(){
 
     override fun initViews() {
         super.initViews()
-
+        //xử lý xóa hết các ảnh đã chọn trước đấy
+        FileManager.deleteAllImages(this)
         // Khởi tạo ImagePicker
         imagePicker = ImagePicker(this)
         videoPicker = VideoPicker(this)
