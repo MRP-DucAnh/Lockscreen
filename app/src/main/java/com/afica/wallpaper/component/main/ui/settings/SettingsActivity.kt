@@ -1,8 +1,11 @@
 package com.afica.wallpaper.component.main.ui.settings
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Bundle
+import android.provider.SyncStateContract
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -10,10 +13,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.language.LanguageActivity
 import com.afica.wallpaper.databinding.ActivitySettingsBinding
+import com.afica.wallpaper.utils.Constant
+import com.afica.wallpaper.utils.dialog.DialogManager
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -47,21 +53,53 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
                     startActivity(Intent(this@SettingsActivity, LanguageActivity::class.java))
                }
                 2->{
-
+                    DialogManager.showRatingDialog(this) { rating ->
+                        if (rating >= 5) {
+                            openPlayStore()
+                        }
+                    }
                 }
                 3->{
-
+                    openShareApp()
                 }
                 4->{
 
                 }
                 5->{
-
+                    openUrl(Constant.URL_PRIVACY_POLICY)
                 }
             }
 
         }
 
+    }
+
+    private fun openPlayStore() {
+        val packageName = packageName // Lấy package hiện tại
+        try {
+            // Mở trực tiếp trong Google Play App
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName"))
+            intent.setPackage("com.android.vending")
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            // Nếu không có Google Play, mở trong trình duyệt
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName"))
+            startActivity(intent)
+        }
+    }
+
+    private fun openShareApp(){
+        val intent = Intent(Intent.ACTION_SEND)
+        intent.setType("text/plain")
+        intent.putExtra(Intent.EXTRA_SUBJECT, resources.getString(R.string.app_name))
+        intent.putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}")
+        startActivity(Intent.createChooser(intent, resources.getString(R.string.choose_one)))
+    }
+
+    private fun openUrl(url: String) {
+        val intent = Intent(Intent.ACTION_VIEW)
+        intent.data = Uri.parse(url)
+        startActivity(intent)
     }
 
     private fun setUpToolBarView(){

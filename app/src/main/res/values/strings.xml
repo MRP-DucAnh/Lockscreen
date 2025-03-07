@@ -51,8 +51,11 @@
     <string name="setas">Set as</string>
 
 <!--    home-->
-    <string name="importwall">Import\nWallpapers</string>
-    <string name="importlive">Import Live \nWallpapers</string>
+    <string name="importwall">Import Wallpapers</string>
+    <string name="importlive">Import Live Wallpapers</string>
 
+<!--dialog-->
+    <string name="thanks_for_rating">Thanks for your rating! We appreciate your feedback.</string>
+    <string name="choose_one">Choose_one</string>
 
 </resources>
