@@ -3,6 +3,7 @@ package com.afica.wallpaper.component.main.ui.showlivewallpaper
 import android.app.WallpaperManager
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -63,6 +64,8 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
             toolBar.btnRight.setImageResource(R.drawable.show_share_icon)
             toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
             toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
+            toolBar.tvTitle.typeface = Typeface.createFromAsset(assets, "fonts/belanosima.ttf")
+
         }
 
         viewBinding.toolBar.btnLeft.setOnClickListener {

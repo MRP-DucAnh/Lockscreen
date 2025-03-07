@@ -42,9 +42,7 @@
                 android:resource="@xml/live_wallpaper" />
         </service>
 
-        <activity
-            android:name=".component.main.ui.preview.PreviewWallpaperActivity"
-            android:exported="false" />
+
         <activity
             android:name=".component.main.ui.showwallpaper.ShowWallpaperActivity"
             android:exported="true" />
@@ -57,10 +55,7 @@
         <activity
             android:name=".component.main.ui.onboard.OnboardActivity"
             android:exported="false" />
-        <activity
-            android:name=".component.main.ui.show.ShowActivity"
-            android:exported="false"
-            android:theme="@style/Theme.WifiPasswordShow" />
+
         <activity
             android:name=".component.language.LanguageActivity"
             android:exported="false" />

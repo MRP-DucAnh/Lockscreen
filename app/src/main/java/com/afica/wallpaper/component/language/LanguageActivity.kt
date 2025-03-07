@@ -1,11 +1,14 @@
 package com.afica.wallpaper.component.language
 
+import android.graphics.Typeface
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
 import androidx.activity.viewModels
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.MainActivity
+import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.databinding.ActivityLanguageBinding
 import com.afica.wallpaper.domain.layer.LanguageModel
 import com.afica.wallpaper.utils.SpManager
@@ -38,13 +41,17 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         viewBinding.toolBar.btnLeft.setOnClickListener {
             finish()
         }
+//        viewBinding.toolBar.btnRight.visibility = View.VISIBLE
         viewBinding.toolBar.tvTitle.text = resources.getString(R.string.language)
+//        viewBinding.toolBar.tvTitle.typeface = Typeface.createFromAsset(assets,"fonts/bevietnampro.ttf")
+
         viewBinding.toolBar.btnRight.setImageResource(R.drawable.ic_done)
-        viewBinding.toolBar.btnRight.setOnClickListener {
+        viewBinding.doneBtn.visibility = View.GONE
+        viewBinding.doneBtn.setOnClickListener{
             selectLanguageModel?.let {
                 spManager.saveLanguage(it)
                 setAppLanguage(it.languageCode)
-                MainActivity.startNewTask(this@LanguageActivity)
+                HomeActivity.startNewTask(this@LanguageActivity)
             }
         }
 

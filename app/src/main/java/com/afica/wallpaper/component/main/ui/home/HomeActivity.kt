@@ -1,7 +1,9 @@
 package com.afica.wallpaper.component.main.ui.home
 
+import android.app.Activity
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
@@ -24,6 +26,15 @@ import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class HomeActivity : BaseActivity<ActivityHomeBinding>(){
+
+    companion object {
+        fun startNewTask(activity : Activity) {
+            val intent = Intent(activity, HomeActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            activity.startActivity(intent)
+        }
+    }
+
     override fun provideViewBinding(): ActivityHomeBinding {
         return ActivityHomeBinding.inflate(layoutInflater)
     }
@@ -70,6 +81,8 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(){
             toolBar.btnRight.setImageResource(R.drawable.icon_settings)
             toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
             toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
+            toolBar.tvTitle.typeface = Typeface.createFromAsset(assets, "fonts/belanosima.ttf")
+            toolBar.tvTitle.textSize = 28f
         }
 
         //set Onclick

@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -12,6 +13,7 @@ import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import androidx.viewbinding.ViewBinding
+import com.afica.wallpaper.R
 import com.afica.wallpaper.domain.layer.LanguageModel
 import com.afica.wallpaper.utils.LocaleHelper
 import com.afica.wallpaper.utils.SpManager
@@ -40,6 +42,8 @@ abstract class BaseActivity<V : ViewBinding> : AppCompatActivity() {
         initData()
         initObserver()
         handleOnBackPressed()
+
+
     }
 
     open fun handleOnBackPressed() {
