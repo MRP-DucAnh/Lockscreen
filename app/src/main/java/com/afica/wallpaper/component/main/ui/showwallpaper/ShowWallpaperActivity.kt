@@ -26,6 +26,7 @@ import com.afica.wallpaper.data.database.AppMemmory
 import com.afica.wallpaper.databinding.ActivityShowBinding
 import com.afica.wallpaper.databinding.ActivityShowWallpaperBinding
 import com.afica.wallpaper.utils.shareimg.ImageUtils
+import com.afica.wallpaper.utils.shareimg.ImageUtils.shareImage
 import com.afica.wallpaper.utils.wallpaperhelper.WallpaperHelper
 import com.bumptech.glide.Glide
 import dagger.hilt.android.AndroidEntryPoint
@@ -89,21 +90,19 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>()  {
         //set Onclick
         viewBinding.apply {
             toolBar.btnRight.setOnClickListener {
-                val currentWallpaperUrl = AppMemmory.currentImagePath  //"/storage/emulated/0/Android/data/com.afica.mediationsound/files/images/CROP_1741142366769.jpg"
-                if (!currentWallpaperUrl.isNullOrEmpty()) {
+                val currentWallpaperPath = AppMemmory.currentImagePath
+                if (!currentWallpaperPath.isNullOrEmpty()) {
                     CoroutineScope(Dispatchers.Main).launch {
-                        val bitmap =
-                            ImageUtils.downloadBitmap(this@ShowWallpaperActivity, currentWallpaperUrl)
+                        val bitmap = ImageUtils.downloadBitmap(this@ShowWallpaperActivity, currentWallpaperPath)
                         if (bitmap != null) {
-                            ImageUtils.shareImage(this@ShowWallpaperActivity, bitmap)
+                            shareImage(this@ShowWallpaperActivity, bitmap)
                         } else {
-                            Toast.makeText(
-                                this@ShowWallpaperActivity, "Failed to download image", Toast.LENGTH_SHORT
-                            ).show()
+                            Toast.makeText(this@ShowWallpaperActivity, "Failed to load image", Toast.LENGTH_SHORT).show()
                         }
                     }
                 }
             }
+
 
             toolBar.btnLeft.setOnClickListener {
                 finish()

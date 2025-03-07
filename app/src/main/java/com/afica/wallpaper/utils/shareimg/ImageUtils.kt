@@ -114,12 +114,10 @@ object ImageUtils {
     // Lưu ảnh tạm vào cache
     suspend fun saveBitmapToCache(context: Context, bitmap: Bitmap): File? = withContext(Dispatchers.IO) {
         return@withContext try {
-            val cacheDir = context.cacheDir
-            val file = File(cacheDir, "shared_wallpaper.jpg")
-            val outputStream = FileOutputStream(file)
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream)
-            outputStream.flush()
-            outputStream.close()
+            val file = File(context.cacheDir, "shared_wallpaper.jpg")
+            file.outputStream().use { outputStream ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream)
+            }
             file
         } catch (e: Exception) {
             e.printStackTrace()
@@ -127,32 +125,29 @@ object ImageUtils {
         }
     }
 
+
     // Chia sẻ ảnh
     suspend fun shareImage(context: Context, bitmap: Bitmap) {
-        withContext(Dispatchers.IO) {
-            val file = saveBitmapToCache(context, bitmap)
-            file?.let {
-                val uri = FileProvider.getUriForFile(
-                    context,
-                    "${context.packageName}.fileprovider",
-                    it
-                )
-
-                val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                    type = "image/jpeg"
-                    putExtra(Intent.EXTRA_STREAM, uri)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
-
-                withContext(Dispatchers.Main) {
-                    context.startActivity(Intent.createChooser(shareIntent, "Share wallpaper via"))
-                }
-            } ?: withContext(Dispatchers.Main) {
-                Toast.makeText(context, "Failed to share image", Toast.LENGTH_SHORT).show()
+        val file = saveBitmapToCache(context, bitmap) ?: run {
+            withContext(Dispatchers.Main) {
+                Toast.makeText(context, "Failed to save image", Toast.LENGTH_SHORT).show()
             }
+            return
         }
 
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.provider", file)
+
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "image/*"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+
+        withContext(Dispatchers.Main) {
+            context.startActivity(Intent.createChooser(shareIntent, "Share wallpaper via"))
+        }
     }
+
 
 
     fun getUriFromPath(context: Context, path: String): Uri {
