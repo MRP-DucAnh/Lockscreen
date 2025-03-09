@@ -4,5 +4,6 @@ object Constant {
     const val KEY_SP_CURRENT_LANGUAGE = "KEY_SP_CURRENT_LANGUAGE"
     const val KEY_SP_SHOW_ONBOARDING = "key_sp_show_onboarding"
     const val URL_PRIVACY_POLICY = ""
+    const val KEY_SP_HAS_CHOSEN_LANGUAGE = "KEY_SP_HAS_CHOSEN_LANGUAGE"
 
 }

@@ -1,5 +1,6 @@
 package com.afica.wallpaper.component.language
 
+import android.content.Intent
 import android.graphics.Typeface
 import android.text.Editable
 import android.text.TextWatcher
@@ -9,6 +10,7 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.MainActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
+import com.afica.wallpaper.component.main.ui.onboard.OnboardActivity
 import com.afica.wallpaper.databinding.ActivityLanguageBinding
 import com.afica.wallpaper.domain.layer.LanguageModel
 import com.afica.wallpaper.utils.SpManager
@@ -30,6 +32,8 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     }
 
     override fun initViews() {
+
+
         viewBinding.rclLanguage.adapter = languageAdapter
         languageAdapter.onClick = {
             languageAdapter.selectLanguage(it.languageCode)
@@ -41,19 +45,28 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         viewBinding.toolBar.btnLeft.setOnClickListener {
             finish()
         }
-//        viewBinding.toolBar.btnRight.visibility = View.VISIBLE
+        viewBinding.toolBar.btnRight.visibility = View.VISIBLE
         viewBinding.toolBar.tvTitle.text = resources.getString(R.string.language)
 //        viewBinding.toolBar.tvTitle.typeface = Typeface.createFromAsset(assets,"fonts/bevietnampro.ttf")
 
-        viewBinding.toolBar.btnRight.setImageResource(R.drawable.ic_done)
-        viewBinding.doneBtn.visibility = View.GONE
-        viewBinding.doneBtn.setOnClickListener{
+//        viewBinding.toolBar.btnRight.setImageResource(R.drawable.ic_done)
+
+        viewBinding.doneBtn.setOnClickListener {
             selectLanguageModel?.let {
                 spManager.saveLanguage(it)
                 setAppLanguage(it.languageCode)
-                HomeActivity.startNewTask(this@LanguageActivity)
+
+                if (!spManager.hasChosenLanguage()) {
+                    // Chưa chọn ngôn ngữ lần nào, chuyển đến OnboardActivity
+                    spManager.setChosenLanguage()
+                    startActivity(Intent(this, OnboardActivity::class.java))
+                } else {
+                    // Đã chọn ngôn ngữ trước đó, chuyển đến HomeActivity
+                    HomeActivity.startNewTask(this@LanguageActivity)
+                }
             }
         }
+
 
         viewBinding.edSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
@@ -74,7 +87,12 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     override fun initObserver() {
         viewModel.listLanguageLive.observe(this) {
             languageAdapter.setData(ArrayList(it))
-            languageAdapter.selectLanguage(spManager.getLanguage().languageCode)
+            // Lấy ngôn ngữ hiện tại từ SharedPreferences
+            val currentLanguage = spManager.getLanguage()
+            languageAdapter.selectLanguage(currentLanguage.languageCode)
+
+            // Cập nhật selectLanguageModel ngay lập tức
+            selectLanguageModel = currentLanguage
             if (viewModel.listLanguage == null) {
                 viewModel.listLanguage = it
             }

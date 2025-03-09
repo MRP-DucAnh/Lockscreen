@@ -48,5 +48,15 @@ class SpManager(private val preferences: SharedPreferences) {
         preferences.edit().putBoolean(Constant.KEY_SP_SHOW_ONBOARDING, false).apply()
     }
 
+    //xử lý chọn ngôn ngữ:
+    fun hasChosenLanguage(): Boolean {
+        return preferences.getBoolean(Constant.KEY_SP_HAS_CHOSEN_LANGUAGE, false)
+    }
+
+    fun setChosenLanguage() {
+        preferences.edit().putBoolean(Constant.KEY_SP_HAS_CHOSEN_LANGUAGE, true).apply()
+    }
+
+
 
 }

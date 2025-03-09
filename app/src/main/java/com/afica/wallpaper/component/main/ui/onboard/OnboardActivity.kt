@@ -10,10 +10,14 @@ import com.afica.wallpaper.base.activity.BaseActivity
 
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.databinding.ActivityOnboardBinding
+import com.afica.wallpaper.utils.SpManager
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
+    @Inject
+    lateinit var spManager: SpManager
 
     private val viewModel: OnboardViewModel by viewModels()
 
@@ -46,6 +50,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
                 viewModel.setCurrent(nextPosition)
                 viewBinding.viewPager.currentItem = nextPosition
             } else {
+                spManager.saveOnBoarding()
                 startActivity(Intent(this, HomeActivity::class.java))
             }
         }

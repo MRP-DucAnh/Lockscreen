@@ -4,6 +4,7 @@ import android.animation.ValueAnimator
 import android.content.Intent
 import androidx.core.animation.addListener
 import com.afica.wallpaper.base.activity.BaseActivity
+import com.afica.wallpaper.component.language.LanguageActivity
 import com.afica.wallpaper.component.main.MainActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.onboard.OnboardActivity
@@ -66,13 +67,18 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun goToMainScreen() {
-        if (spManager.getShowOnBoarding()) {
-            startActivity(Intent(this, OnboardActivity::class.java))
-            spManager.saveOnBoarding()
-        } else {
-            startActivity(Intent(this, HomeActivity::class.java))
-//        }
+        when {
+            !spManager.hasChosenLanguage() -> {
+                startActivity(Intent(this, LanguageActivity::class.java))
+            }
+            spManager.getShowOnBoarding() -> {
+                startActivity(Intent(this, OnboardActivity::class.java))
+            }
+            else -> {
+                startActivity(Intent(this, HomeActivity::class.java))
+            }
+        }
         finish()
     }
-}
+
 }
