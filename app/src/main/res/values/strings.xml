@@ -57,5 +57,12 @@
 <!--dialog-->
     <string name="thanks_for_rating">Thanks for your rating! We appreciate your feedback.</string>
     <string name="choose_one">Choose_one</string>
+    <string name="dialog_rating_title">We\'d greatly appreciate if you can rate us.</string>
 
+
+    <!-- Dialog Warning -->
+    <string name="dialog_title_video_too_large">Video File Too Large</string>
+    <string name="dialog_description_video_too_large">The video you selected exceeds the allowed file size limit. Please choose a smaller video to proceed.</string>
+    <string name="dialog_button_cancel">Cancel</string>
+    <string name="dialog_button_delete">Delete</string>
 </resources>

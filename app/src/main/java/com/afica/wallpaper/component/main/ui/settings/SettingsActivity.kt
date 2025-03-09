@@ -6,6 +6,7 @@ import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.provider.SyncStateContract
+import android.view.Gravity
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -53,7 +54,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
                     startActivity(Intent(this@SettingsActivity, LanguageActivity::class.java))
                }
                 2->{
-                    DialogManager.showRatingDialog(this) { rating ->
+                    DialogManager.showRatingDialog(this@SettingsActivity) { rating ->
                         if (rating >= 5) {
                             openPlayStore()
                         }
