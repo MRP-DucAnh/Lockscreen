@@ -6,31 +6,25 @@ import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
-import android.provider.MediaStore
+import android.util.Log
 import android.view.View
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.lifecycleScope
+import androidx.activity.viewModels
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
-import com.afica.wallpaper.component.main.ui.showwallpaper.SetAsBottomDialogFragment
 import com.afica.wallpaper.data.database.AppMemmory
 import com.afica.wallpaper.databinding.ActivityShowLiveWallpaperBinding
+import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService
-import com.bumptech.glide.Glide
 import com.google.android.exoplayer2.ExoPlayer
-import com.google.android.exoplayer2.MediaItem
-import kotlinx.coroutines.launch
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>() {
 
-    private var player: ExoPlayer? = null
+    private val viewModel: ShowLiveWallpaperViewModel by viewModels()
 
-    // Launcher để gọi setToWallPaper
     private val wallpaperLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ -> }
 
@@ -39,24 +33,41 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
     }
 
     override fun initViews() {
+        Log.d("SLW", "Video path: ${viewModel.videoPath.value} AppMem: ${AppMemmory.currentVideoPath}")
         super.initViews()
         setUpToolBarView()
-        var videoPath = AppMemmory.currentVideoPath
+        observeViewModel()
 
-        if (!videoPath.isNullOrEmpty()) {
-            initializePlayer(videoPath)
-        }
-        // handle set on click set as btn
-        viewBinding.btnSetAs.setOnClickListener{
-                if (!AppMemmory.currentVideoPath.isNullOrEmpty()) {
-                    VideoLiveWallpaperService.setToWallPaper(this, wallpaperLauncher)
-                } else {
-                    Toast.makeText(this, "Video path is empty", Toast.LENGTH_SHORT).show()
-                }
+        viewBinding.btnSetAs.setOnClickListener {
+            if (!viewModel.videoPath.value.isNullOrEmpty()) {
+                VideoLiveWallpaperService.setToWallPaper(this, wallpaperLauncher)
+//                viewModel.clearShareIntent()
+            } else {
+                Toast.makeText(this, this.getString(R.string.path_empty), Toast.LENGTH_SHORT).show()
+//                viewModel.clearShareIntent()
+            }
         }
     }
 
-    private fun setUpToolBarView(){
+    private fun observeViewModel() {
+        viewModel.videoPath.observe(this) { videoPath ->
+            if (!videoPath.isNullOrEmpty()&& viewModel.player.value == null) {
+                viewModel.initializePlayer(application)
+            }
+        }
+
+        viewModel.player.observe(this) { player ->
+            viewBinding.videoWallpaper.player = player
+        }
+
+        viewModel.shareIntent.observe(this) { intent ->
+            intent?.let { startActivity(it)
+                viewModel.clearShareIntent()
+            }
+        }
+    }
+
+    private fun setUpToolBarView() {
         viewBinding.apply {
             toolBar.tvTitle.text = getString(R.string.app_name)
             toolBar.btnRight.visibility = View.VISIBLE
@@ -66,60 +77,23 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
             toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
             toolBar.tvTitle.typeface = Typeface.createFromAsset(assets, "fonts/belanosima.ttf")
 
+            toolBar.btnLeft.setOnClickListener { finish() }
+            toolBar.btnRight.setSafeOnClickListener { viewModel.createShareIntent() }
         }
-
-        viewBinding.toolBar.btnLeft.setOnClickListener {
-            finish()
-        }
-
-        viewBinding.toolBar.btnRight.setOnClickListener {
-            // xử lý share video
-            shareVideo()
-        }
-    }
-
-    private fun shareVideo() {
-        // Lấy đường dẫn video hiện tại từ AppMemmory
-        val videoPath = AppMemmory.currentVideoPath
-        // Kiểm tra xem đường dẫn có hợp lệ không
-        if (!videoPath.isNullOrEmpty()) {
-            // Chuyển đổi đường dẫn thành URI
-            val videoUri = Uri.parse(videoPath)
-            // Tạo Intent để chia sẻ video
-            val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                type = "video/*" // Định dạng MIME của nội dung là video
-                putExtra(Intent.EXTRA_STREAM, videoUri)// Đính kèm video vào Intent
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) // Cấp quyền đọc file cho ứng dụng khác
-            }
-            // Hiển thị danh sách ứng dụng có thể xử lý Intent chia sẻ
-            startActivity(Intent.createChooser(shareIntent, "Share video via"))
-        } else {
-            // Hiển thị thông báo nếu không có video để chia sẻ
-            Toast.makeText(this, "No video to share", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun initializePlayer(videoPath: String) {
-        val videoUri = Uri.parse(videoPath)
-        player = ExoPlayer.Builder(this).build().apply {
-            setMediaItem(MediaItem.fromUri(videoUri))
-            repeatMode = ExoPlayer.REPEAT_MODE_ALL  // Lặp video vô hạn
-            volume = 0f  // Tắt âm thanh
-            prepare()
-            playWhenReady = true  // Tự động phát video
-        }
-
-        viewBinding.videoWallpaper.player = player
     }
 
     override fun onStop() {
         super.onStop()
-        player?.pause()
-    }
-    override fun onDestroy() {
-        super.onDestroy()
-        player?.release()
-        player = null
+        viewModel.player.value?.pause()
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        viewModel.releasePlayer()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.player.value?.playWhenReady = true  // Tiếp tục phát khi quay lại
+    }
 }
