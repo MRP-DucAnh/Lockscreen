@@ -19,11 +19,11 @@ class LanguageAdapter : BaseAdapter<LanguageModel, ItemLanguageBinding>() {
         viewBinding.root.setOnClickListener {
             onClick?.invoke(item)
         }
-        if (dataSet.indexOf(item) == 0) {
-            viewBinding.line.visibility = View.INVISIBLE
-        } else {
-            viewBinding.line.visibility = View.VISIBLE
-        }
+//        if (dataSet.indexOf(item) == 0) {
+//            viewBinding.line.visibility = View.INVISIBLE
+//        } else {
+//            viewBinding.line.visibility = View.VISIBLE
+//        }
     }
 
     fun selectLanguage(languageCode: String) {

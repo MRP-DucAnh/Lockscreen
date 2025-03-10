@@ -65,4 +65,8 @@
     <string name="dialog_description_video_too_large">The video you selected exceeds the allowed file size limit. Please choose a smaller video to proceed.</string>
     <string name="dialog_button_cancel">Cancel</string>
     <string name="dialog_button_delete">Delete</string>
+
+<!--    ShowLiveWallpaperActivity-->
+    <string name="path_empty">Video path is </string>
+    Video path is empty
 </resources>
