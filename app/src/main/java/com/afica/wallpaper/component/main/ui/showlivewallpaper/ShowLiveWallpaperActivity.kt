@@ -26,7 +26,15 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
     private val viewModel: ShowLiveWallpaperViewModel by viewModels()
 
     private val wallpaperLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ -> }
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                // Người dùng đã đặt hình nền thành công
+                Toast.makeText(this, "Wallpaper set successfully!", Toast.LENGTH_SHORT).show()
+            } else {
+                // Người dùng không đặt hình nền hoặc có lỗi xảy ra
+                Toast.makeText(this, "Failed to set wallpaper.", Toast.LENGTH_SHORT).show()
+            }
+        }
 
     override fun provideViewBinding(): ActivityShowLiveWallpaperBinding {
         return ActivityShowLiveWallpaperBinding.inflate(layoutInflater)
