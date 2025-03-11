@@ -1,15 +1,15 @@
 <resources>
-    <string name="app_name">Wallpaper</string>
+    <string name="app_name" translatable="false">Wallpaper</string>
 
-    <string name="english">English</string>
-    <string name="vietnamese">Vietnamese</string>
-    <string name="hindi">Hindi</string>
-    <string name="spanish">Spanish</string>
-    <string name="french">French</string>
-    <string name="portuguese">Portuguese</string>
+    <string name="english" translatable="false">English</string>
+    <string name="vietnamese" translatable="false">Vietnamese</string>
+    <string name="hindi" translatable="false">Hindi</string>
+    <string name="spanish" translatable="false">Spanish</string>
+    <string name="french" translatable="false">French</string>
+    <string name="portuguese" translatable="false">Portuguese</string>
 
-    <string name="search">Search</string>
-    <string name="language">Language</string>
+    <string name="search" translatable="false">Search</string>
+    <string name="language" translatable="false">Language</string>
 
 
     <!--    Tittle Tool bars-->

@@ -16,7 +16,7 @@ class SettingsAdapter(
 
     override fun binData(viewBinding: ItemSettingsBinding, item: SettingsItem) {
         viewBinding.imgSettingIcon.setImageResource(item.iconRes ?: 0)
-        viewBinding.tvTitleSetting.text = item.title
+        viewBinding.tvTitleSetting.text = context.getString(item.title)
         viewBinding.root.setOnClickListener {
             onClick?.invoke(item)
         }

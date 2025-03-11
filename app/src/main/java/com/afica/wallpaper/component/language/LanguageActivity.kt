@@ -13,6 +13,7 @@ import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.onboard.OnboardActivity
 import com.afica.wallpaper.databinding.ActivityLanguageBinding
 import com.afica.wallpaper.domain.layer.LanguageModel
+import com.afica.wallpaper.utils.LocaleHelper
 import com.afica.wallpaper.utils.SpManager
 import com.afica.wallpaper.utils.setAppLanguage
 import dagger.hilt.android.AndroidEntryPoint
@@ -52,19 +53,20 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
 //        viewBinding.toolBar.btnRight.setImageResource(R.drawable.ic_done)
 
         viewBinding.doneBtn.setOnClickListener {
-            selectLanguageModel?.let {
-                spManager.saveLanguage(it)
-                setAppLanguage(it.languageCode)
-
-                if (!spManager.hasChosenLanguage()) {
-                    // Chưa chọn ngôn ngữ lần nào, chuyển đến OnboardActivity
-                    spManager.setChosenLanguage()
-                    startActivity(Intent(this, OnboardActivity::class.java))
-                } else {
-                    // Đã chọn ngôn ngữ trước đó, chuyển đến HomeActivity
-                    HomeActivity.startNewTask(this@LanguageActivity)
-                }
+            selectLanguageModel?.let { language ->
+                spManager.saveLanguage(language)
+                LocaleHelper.setLocale(
+                    this@LanguageActivity,
+                    language = selectLanguageModel?.languageCode ?: "en"
+                )
             }
+
+            if (!spManager.hasChosenLanguage()) {
+                startActivity(Intent(this, OnboardActivity::class.java))
+            } else {
+                HomeActivity.startNewTask(this@LanguageActivity)
+            }
+
         }
 
 

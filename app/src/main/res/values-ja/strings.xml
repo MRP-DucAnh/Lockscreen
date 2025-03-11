@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+
+    <string name="english" translatable="false">英語</string>
+    <string name="vietnamese" translatable="false">ベトナム語</string>
+    <string name="hindi" translatable="false">ヒンディー語</string>
+    <string name="spanish" translatable="false">スペイン語</string>
+    <string name="french" translatable="false">フランス語</string>
+    <string name="portuguese" translatable="false">ポルトガル語</string>
+
+    <string name="search" translatable="false">検索</string>
+    <string name="language" translatable="false">言語</string>
+
+    <!-- Tittle Tool bars -->
+    <string name="toolbar_title_settings">設定</string>
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">自動壁紙チェンジャー</string>
+    <string name="onboard_title_2">ダブル壁紙</string>
+    <string name="onboard_title_3">一日中の壁紙</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">一定の間隔で壁紙を変更</string>
+    <string name="onboard_desc_2">ホーム画面とロック画面用のユニークな壁紙</string>
+    <string name="onboard_desc_3">毎時間異なる壁紙</string>
+
+    <!-- Onboarding Button Texts -->
+    <string name="onboard_btn_next">次へ</string>
+    <string name="onboard_btn_start">始める</string>
+
+    <!-- Settings Screen -->
+    <string name="setting_language">言語</string>
+    <string name="setting_ratingus">評価する</string>
+    <string name="setting_privacy">プライバシー設定</string>
+    <string name="setting_shareapp">アプリを共有</string>
+    <string name="setting_terms">利用規約</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">空のフラグメント</string>
+
+    <!-- Bottom Dialog Set As -->
+    <string name="dialog_setas">設定方法:</string>
+    <string name="dialog_home">ホーム画面</string>
+    <string name="dialog_lock">ロック画面</string>
+    <string name="dialog_both">ホーム画面とロック画面</string>
+
+    <!-- Preview -->
+    <string name="apply">適用</string>
+    <string name="preview">プレビュー</string>
+    <string name="setas">設定する</string>
+
+    <!-- Home -->
+    <string name="importwall">壁紙をインポート</string>
+    <string name="importlive">ライブ壁紙をインポート</string>
+
+    <!-- Dialog -->
+    <string name="thanks_for_rating">評価していただきありがとうございます！</string>
+    <string name="choose_one">1つ選択してください</string>
+    <string name="dialog_rating_title">評価をお願いできれば幸いです。</string>
+
+    <!-- Dialog Warning -->
+    <string name="dialog_title_video_too_large">ビデオファイルが大きすぎます</string>
+    <string name="dialog_description_video_too_large">選択したビデオのサイズが許容範囲を超えています。小さいビデオを選択してください。</string>
+    <string name="dialog_button_cancel">キャンセル</string>
+    <string name="dialog_button_delete">削除</string>
+
+    <!-- ShowLiveWallpaperActivity -->
+    <string name="path_empty">ビデオパスが空です</string>
+
+    <string name="wallpaper_description">カスタムプレビュー</string>
+
+</resources>

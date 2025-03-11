@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+
+    <string name="english" translatable="false">Inglés</string>
+    <string name="vietnamese" translatable="false">Vietnamita</string>
+    <string name="hindi" translatable="false">Hindi</string>
+    <string name="spanish" translatable="false">Español</string>
+    <string name="french" translatable="false">Francés</string>
+    <string name="portuguese" translatable="false">Portugués</string>
+
+    <string name="search">Buscar</string>
+    <string name="language">Idioma</string>
+
+    <!-- Título de la barra de herramientas -->
+    <string name="toolbar_title_settings">Configuraciones</string>
+
+    <!-- Títulos de la introducción -->
+    <string name="onboard_title_1">Cambio automático de fondo de pantalla</string>
+    <string name="onboard_title_2">Fondos de pantalla dobles</string>
+    <string name="onboard_title_3">Fondos de pantalla todo el día</string>
+
+    <!-- Descripciones de la introducción -->
+    <string name="onboard_desc_1">Cambia el fondo de pantalla después de un cierto intervalo</string>
+    <string name="onboard_desc_2">Fondos de pantalla únicos para la pantalla de inicio y la pantalla de bloqueo</string>
+    <string name="onboard_desc_3">Fondos de pantalla para cada hora del día</string>
+
+    <!-- Botones de la introducción -->
+    <string name="onboard_btn_next">Siguiente</string>
+    <string name="onboard_btn_start">Comenzar</string>
+
+    <!-- Configuración -->
+    <string name="setting_language">Idioma</string>
+    <string name="setting_ratingus">Califícanos</string>
+    <string name="setting_privacy">Configuración de privacidad</string>
+    <string name="setting_shareapp">Compartir aplicación</string>
+    <string name="setting_terms">Términos y servicio</string>
+    <string name="hello_blank_fragment">Hola, fragmento en blanco</string>
+
+    <!-- Diálogo "Establecer como" -->
+    <string name="dialog_setas">Establecer como:</string>
+    <string name="dialog_home">Pantalla de inicio</string>
+    <string name="dialog_lock">Pantalla de bloqueo</string>
+    <string name="dialog_both">Pantalla de inicio y pantalla de bloqueo</string>
+
+    <!-- Vista previa -->
+    <string name="apply">Aplicar</string>
+    <string name="preview">Vista previa</string>
+    <string name="setas">Establecer como</string>
+
+    <!-- Inicio -->
+    <string name="importwall">Importar fondos de pantalla</string>
+    <string name="importlive">Importar fondos de pantalla animados</string>
+
+    <!-- Diálogo -->
+    <string name="thanks_for_rating">¡Gracias por tu calificación! Apreciamos tus comentarios.</string>
+    <string name="choose_one">Elige uno</string>
+    <string name="dialog_rating_title">Apreciaríamos mucho si pudieras calificarnos.</string>
+
+    <!-- Advertencia en el diálogo -->
+    <string name="dialog_title_video_too_large">Archivo de video demasiado grande</string>
+    <string name="dialog_description_video_too_large">El video seleccionado supera el límite de tamaño de archivo permitido. Por favor, elige un video más pequeño para continuar.</string>
+    <string name="dialog_button_cancel">Cancelar</string>
+    <string name="dialog_button_delete">Eliminar</string>
+
+    <!-- ShowLiveWallpaperActivity -->
+    <string name="path_empty">La ruta del video está vacía</string>
+
+    <string name="wallpaper_description">Vista previa personalizada</string>
+</resources>

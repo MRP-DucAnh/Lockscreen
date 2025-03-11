@@ -26,11 +26,11 @@ class SettingsViewModel @Inject constructor(
 
     private fun loadSettings() {
         val items = listOf(
-            SettingsItem(1,context.getString(R.string.setting_language),R.drawable.settings_icon_language ),
-            SettingsItem(2,context.getString(R.string.setting_ratingus), R.drawable.settings_icon_ratingus ),
-            SettingsItem(3,context.getString(R.string.setting_shareapp), R.drawable.settings_icon_share ),
-            SettingsItem(4,context.getString(R.string.setting_privacy), R.drawable.settings_icon_privacy ),
-            SettingsItem(5,context.getString(R.string.setting_terms), R.drawable.settings_icon_term )
+            SettingsItem(1,R.string.setting_language,R.drawable.settings_icon_language ),
+            SettingsItem(2,R.string.setting_ratingus, R.drawable.settings_icon_ratingus ),
+            SettingsItem(3,R.string.setting_shareapp, R.drawable.settings_icon_share ),
+            SettingsItem(4,R.string.setting_privacy, R.drawable.settings_icon_privacy ),
+            SettingsItem(5,R.string.setting_terms, R.drawable.settings_icon_term )
         )
         _settingsItems.value = items
     }

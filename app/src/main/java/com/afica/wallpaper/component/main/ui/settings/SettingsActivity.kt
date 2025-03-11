@@ -105,7 +105,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
 
     private fun setUpToolBarView(){
         viewBinding.apply {
-            toolBar.tvTitle.text = getString(R.string.onboard_title_2)
+            toolBar.tvTitle.text = getString(R.string.setting_language)
             //change text color ?
             toolBar.btnRight.visibility = View.GONE
             toolBar.tvTitle.setTextColor(resources.getColor(R.color.text_color, theme))

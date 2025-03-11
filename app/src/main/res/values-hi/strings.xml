@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+
+    <string name="english" translatable="false">अंग्रेज़ी</string>
+    <string name="vietnamese" translatable="false">वियतनामी</string>
+    <string name="hindi" translatable="false">हिंदी</string>
+    <string name="spanish" translatable="false">स्पेनिश</string>
+    <string name="french" translatable="false">फ्रेंच</string>
+    <string name="portuguese" translatable="false">पुर्तगाली</string>
+
+    <string name="search" translatable="false">खोजें</string>
+    <string name="language" translatable="false">भाषा</string>
+
+    <!-- Tittle Tool bars -->
+    <string name="toolbar_title_settings">सेटिंग्स</string>
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">ऑटो वॉलपेपर चेंजर</string>
+    <string name="onboard_title_2">डबल वॉलपेपर</string>
+    <string name="onboard_title_3">पूरे दिन के वॉलपेपर</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">निर्धारित अंतराल के बाद वॉलपेपर बदलें</string>
+    <string name="onboard_desc_2">होम स्क्रीन और लॉक स्क्रीन के लिए अनोखे वॉलपेपर</string>
+    <string name="onboard_desc_3">दिन के हर घंटे के लिए वॉलपेपर</string>
+
+    <!-- Onboarding Button Texts -->
+    <string name="onboard_btn_next">अगला</string>
+    <string name="onboard_btn_start">शुरू करें</string>
+
+    <!-- Settings Screen -->
+    <string name="setting_language">भाषा</string>
+    <string name="setting_ratingus">हमें रेट करें</string>
+    <string name="setting_privacy">गोपनीयता सेटिंग</string>
+    <string name="setting_shareapp">ऐप साझा करें</string>
+    <string name="setting_terms">नियम और सेवा</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">हैलो ब्लैंक फ्रैगमेंट</string>
+
+    <!-- Bottom Dialog Set As -->
+    <string name="dialog_setas">इस रूप में सेट करें:</string>
+    <string name="dialog_home">होम स्क्रीन</string>
+    <string name="dialog_lock">लॉक स्क्रीन</string>
+    <string name="dialog_both">होम स्क्रीन और लॉक स्क्रीन</string>
+
+    <!-- Preview -->
+    <string name="apply">लागू करें</string>
+    <string name="preview">पूर्वावलोकन</string>
+    <string name="setas">इस रूप में सेट करें</string>
+
+    <!-- Home -->
+    <string name="importwall">वॉलपेपर आयात करें</string>
+    <string name="importlive">लाइव वॉलपेपर आयात करें</string>
+
+    <!-- Dialog -->
+    <string name="thanks_for_rating">आपकी रेटिंग के लिए धन्यवाद! हम आपकी प्रतिक्रिया की सराहना करते हैं।</string>
+    <string name="choose_one">एक चुनें</string>
+    <string name="dialog_rating_title">अगर आप हमें रेट कर सकें तो हमें बहुत खुशी होगी।</string>
+
+    <!-- Dialog Warning -->
+    <string name="dialog_title_video_too_large">वीडियो फ़ाइल बहुत बड़ी है</string>
+    <string name="dialog_description_video_too_large">आपके द्वारा चुनी गई वीडियो अनुमत फ़ाइल आकार सीमा से अधिक है। कृपया आगे बढ़ने के लिए एक छोटा वीडियो चुनें।</string>
+    <string name="dialog_button_cancel">रद्द करें</string>
+    <string name="dialog_button_delete">हटाएं</string>
+
+    <!-- ShowLiveWallpaperActivity -->
+    <string name="path_empty">वीडियो पथ खाली है</string>
+
+    <string name="wallpaper_description">कस्टम पूर्वावलोकन</string>
+
+</resources>

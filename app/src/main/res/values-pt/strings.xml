@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+
+    <string name="english" translatable="false">Inglês</string>
+    <string name="vietnamese" translatable="false">Vietnamita</string>
+    <string name="hindi" translatable="false">Hindi</string>
+    <string name="spanish" translatable="false">Espanhol</string>
+    <string name="french" translatable="false">Francês</string>
+    <string name="portuguese" translatable="false">Português</string>
+
+    <string name="search" translatable="false">Pesquisar</string>
+    <string name="language" translatable="false">Idioma</string>
+
+    <!-- Tittle Tool bars -->
+    <string name="toolbar_title_settings">Configurações</string>
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">Alterador Automático de Papel de Parede</string>
+    <string name="onboard_title_2">Papeis de Parede Duplos</string>
+    <string name="onboard_title_3">Papéis de Parede Durante Todo o Dia</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">Mude o papel de parede após um determinado intervalo</string>
+    <string name="onboard_desc_2">Papéis de parede únicos para tela inicial e tela de bloqueio</string>
+    <string name="onboard_desc_3">Papéis de parede para cada hora do dia</string>
+
+    <!-- Onboarding Button Texts -->
+    <string name="onboard_btn_next">Próximo</string>
+    <string name="onboard_btn_start">Começar</string>
+
+    <!-- Settings Screen -->
+    <string name="setting_language">Idioma</string>
+    <string name="setting_ratingus">Avalie-nos</string>
+    <string name="setting_privacy">Configurações de Privacidade</string>
+    <string name="setting_shareapp">Compartilhar Aplicativo</string>
+    <string name="setting_terms">Termos de Serviço</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Olá fragmento em branco</string>
+
+    <!-- Bottom Dialog Set As -->
+    <string name="dialog_setas">Definir Como:</string>
+    <string name="dialog_home">Tela Inicial</string>
+    <string name="dialog_lock">Tela de Bloqueio</string>
+    <string name="dialog_both">Tela Inicial e Tela de Bloqueio</string>
+
+    <!-- Preview -->
+    <string name="apply">Aplicar</string>
+    <string name="preview">Pré-visualizar</string>
+    <string name="setas">Definir como</string>
+
+    <!-- Home -->
+    <string name="importwall">Importar Papéis de Parede</string>
+    <string name="importlive">Importar Papéis de Parede ao Vivo</string>
+
+    <!-- Dialog -->
+    <string name="thanks_for_rating">Obrigado pela sua avaliação! Apreciamos seu feedback.</string>
+    <string name="choose_one">Escolha um</string>
+    <string name="dialog_rating_title">Agradeceríamos muito se você nos avaliasse.</string>
+
+    <!-- Dialog Warning -->
+    <string name="dialog_title_video_too_large">Arquivo de Vídeo Muito Grande</string>
+    <string name="dialog_description_video_too_large">O vídeo que você selecionou excede o limite de tamanho permitido. Por favor, escolha um vídeo menor para continuar.</string>
+    <string name="dialog_button_cancel">Cancelar</string>
+    <string name="dialog_button_delete">Excluir</string>
+
+    <!-- ShowLiveWallpaperActivity -->
+    <string name="path_empty">Caminho do vídeo está vazio</string>
+
+    <string name="wallpaper_description">Pré-visualização personalizada</string>
+
+</resources>
