@@ -22,7 +22,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.afica.mediationsound"
+        applicationId = "com.sorapop.lockscreenios.widgets"
         minSdk = 23
         targetSdk = 34
         versionCode = 1

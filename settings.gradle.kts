@@ -16,6 +16,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ProjectBase"
+rootProject.name = "Lockscreen"
 include(":app")
  
