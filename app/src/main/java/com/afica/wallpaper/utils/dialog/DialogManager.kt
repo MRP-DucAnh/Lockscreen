@@ -11,6 +11,7 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import com.afica.wallpaper.R
 import com.afica.wallpaper.databinding.DialogRatingBinding
@@ -101,6 +102,53 @@ class DialogManager {
             )
             window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             window.setGravity(Gravity.CENTER)
+        }
+
+
+
+        fun showPermissionWarning(
+            context: Context,
+            title: String,
+            message: String,
+            onGoToSetting: () -> Unit,
+            onCancel: () -> Unit
+        ) {
+            val dialog = Dialog(context)
+            dialog.setContentView(R.layout.dialog_warning)
+            dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+            val tvTitle = dialog.findViewById<TextView>(R.id.tvTitleRemove)
+            val tvDescription = dialog.findViewById<TextView>(R.id.tvDescriptRemove)
+            val btnCancel = dialog.findViewById<TextView>(R.id.CancelBtn)
+            val btnGoToSetting = dialog.findViewById<TextView>(R.id.DeleteBtn)
+            dialog.setCancelable(true)
+            dialog.setCanceledOnTouchOutside(true)
+
+            // Check for null window
+            val window = dialog.window ?: return
+
+            // Setup dialog properties
+            window.setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            window.setGravity(Gravity.CENTER)
+
+            tvTitle.text = title
+            tvDescription.text = message
+
+            btnCancel.setOnClickListener {
+                onCancel()
+                dialog.dismiss()
+            }
+
+            btnGoToSetting.setOnClickListener {
+                onGoToSetting()
+                dialog.dismiss()
+            }
+
+            dialog.show()
         }
     }
 }

@@ -76,19 +76,20 @@
         app:layout_constraintEnd_toEndOf="@id/Line1"
         app:layout_constraintBottom_toBottomOf="@id/BottomView"
         android:gravity="center"
-        android:textColor="@color/blue"
+        android:textColor="#FF0600"
+
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/DeleteBtn"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:text="@string/dialog_button_delete"
+        android:text="@string/dialog_button_go_setting"
         android:textStyle="bold"
         android:gravity="center"
         app:layout_constraintTop_toTopOf="@id/Line"
         app:layout_constraintStart_toStartOf="@id/Line1"
         app:layout_constraintEnd_toEndOf="@id/BottomView"
-        android:textColor="#FF0600"
+        android:textColor="@color/blue"
         app:layout_constraintBottom_toBottomOf="@id/BottomView" />
 </androidx.constraintlayout.widget.ConstraintLayout>

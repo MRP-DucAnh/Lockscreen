@@ -62,11 +62,18 @@
     <string name="dialog_title_video_too_large">Arquivo de Vídeo Muito Grande</string>
     <string name="dialog_description_video_too_large">O vídeo que você selecionou excede o limite de tamanho permitido. Por favor, escolha um vídeo menor para continuar.</string>
     <string name="dialog_button_cancel">Cancelar</string>
-    <string name="dialog_button_delete">Excluir</string>
+    <string name="dialog_button_go_setting">Excluir</string>
 
     <!-- ShowLiveWallpaperActivity -->
     <string name="path_empty">Caminho do vídeo está vazio</string>
 
     <string name="wallpaper_description">Pré-visualização personalizada</string>
+
+    <!-- Dialog titles and descriptions -->
+    <string name="dialog_title_permission_denied">Permission Denied</string>
+    <string name="dialog_description_permission_denied">The app requires this permission to function properly. Please grant permission in settings.</string>
+
+    <string name="dialog_title_permission_rationale">Permission Required</string>
+    <string name="dialog_description_permission_rationale">This permission is necessary for the app to work correctly. Do you want to allow it?</string>
 
 </resources>

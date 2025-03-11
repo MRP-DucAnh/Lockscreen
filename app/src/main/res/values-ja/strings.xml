@@ -62,11 +62,17 @@
     <string name="dialog_title_video_too_large">ビデオファイルが大きすぎます</string>
     <string name="dialog_description_video_too_large">選択したビデオのサイズが許容範囲を超えています。小さいビデオを選択してください。</string>
     <string name="dialog_button_cancel">キャンセル</string>
-    <string name="dialog_button_delete">削除</string>
+    <string name="dialog_button_go_setting">削除</string>
 
     <!-- ShowLiveWallpaperActivity -->
     <string name="path_empty">ビデオパスが空です</string>
 
     <string name="wallpaper_description">カスタムプレビュー</string>
 
+    <!-- Dialog titles and descriptions -->
+    <string name="dialog_title_permission_denied">Permission Denied</string>
+    <string name="dialog_description_permission_denied">The app requires this permission to function properly. Please grant permission in settings.</string>
+
+    <string name="dialog_title_permission_rationale">Permission Required</string>
+    <string name="dialog_description_permission_rationale">This permission is necessary for the app to work correctly. Do you want to allow it?</string>
 </resources>
