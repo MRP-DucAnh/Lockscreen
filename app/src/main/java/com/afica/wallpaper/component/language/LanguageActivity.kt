@@ -48,6 +48,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         }
         viewBinding.toolBar.btnRight.visibility = View.VISIBLE
         viewBinding.toolBar.tvTitle.text = resources.getString(R.string.language)
+        viewBinding.toolBar.tvTitle.setTextColor(resources.getColor(R.color.text_color, theme))
 //        viewBinding.toolBar.tvTitle.typeface = Typeface.createFromAsset(assets,"fonts/bevietnampro.ttf")
 
 //        viewBinding.toolBar.btnRight.setImageResource(R.drawable.ic_done)

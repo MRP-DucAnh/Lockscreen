@@ -110,6 +110,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
             toolBar.btnRight.visibility = View.GONE
             toolBar.tvTitle.setTextColor(resources.getColor(R.color.text_color, theme))
             toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
+
         }
 
         //set Onclick

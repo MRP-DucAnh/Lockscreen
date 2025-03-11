@@ -20,7 +20,7 @@ import com.afica.wallpaper.component.main.ui.showwallpaper.WallpaperViewModel.Co
 import com.afica.wallpaper.component.main.ui.showwallpaper.WallpaperViewModel.Companion.LOCK_SCREEN
 import com.afica.wallpaper.databinding.ActivityLiveWallpaperPreviewBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
-import com.afica.wallpaper.utils.wallpaperhelper.VideoWallpaperService
+
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -38,7 +38,6 @@ class LiveWallpaperPreviewActivity : BaseActivity<ActivityLiveWallpaperPreviewBi
     override fun initViews() {
         super.initViews()
         // Initialize the ActivityResultLauncher for wallpaper change
-
 
         setUpToolBarView()
         observeViewModel()
@@ -93,12 +92,7 @@ class LiveWallpaperPreviewActivity : BaseActivity<ActivityLiveWallpaperPreviewBi
     }
 
     private fun applyWallpaper(flag: Int) {
-        val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
-            putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
-                ComponentName(this@LiveWallpaperPreviewActivity, VideoWallpaperService::class.java)
-            )
-        }
-        startActivity(intent)
+
     }
 
 

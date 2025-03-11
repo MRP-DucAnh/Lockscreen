@@ -46,18 +46,18 @@
                 android:resource="@xml/live_wallpaper" />
         </service>
 
-        <service
-            android:name=".utils.wallpaperhelper.VideoWallpaperService"
-            android:permission="android.permission.BIND_WALLPAPER"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.service.wallpaper.WallpaperService" />
-            </intent-filter>
+<!--        <service-->
+<!--            android:name=".utils.wallpaperhelper.VideoWallpaperService"-->
+<!--            android:permission="android.permission.BIND_WALLPAPER"-->
+<!--            android:exported="false">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.service.wallpaper.WallpaperService" />-->
+<!--            </intent-filter>-->
 
-            <meta-data
-                android:name="android.service.wallpaper"
-                android:resource="@xml/live_wallpaper2" />
-        </service>
+<!--            <meta-data-->
+<!--                android:name="android.service.wallpaper"-->
+<!--                android:resource="@xml/live_wallpaper2" />-->
+<!--        </service>-->
 
 
         <activity
