@@ -20,6 +20,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.WifiPasswordShow"
         android:usesCleartextTraffic="true"
+        android:requestLegacyExternalStorage="true"
         tools:targetApi="31">
         <activity
             android:name=".component.main.ui.showlivewallpaper.preview.LiveWallpaperPreviewActivity"

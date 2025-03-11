@@ -22,6 +22,7 @@ import com.afica.wallpaper.databinding.ActivityHomeBinding
 import com.afica.wallpaper.utils.FileManager
 import com.afica.wallpaper.utils.ImagePicker
 import com.afica.wallpaper.utils.VideoPicker
+import com.fondesa.kpermissions.extension.permissionsBuilder
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -45,6 +46,9 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(){
 
     override fun initViews() {
         super.initViews()
+        //xin quyền
+        requestPermission()
+
         //xử lý xóa hết các ảnh đã chọn trước đấy
         FileManager.deleteAllImages(this)
         // Khởi tạo ImagePicker
@@ -72,6 +76,13 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(){
 
         setUpToolBarView()
     }
+    private fun requestPermission(){
+        permissionsBuilder(
+            android.Manifest.permission.READ_EXTERNAL_STORAGE,
+
+        )
+    }
+
 
     private fun setUpToolBarView(){
         viewBinding.apply {

@@ -53,6 +53,7 @@ class VideoLiveWallpaperService : WallpaperService() {
                 prepare()
                 playWhenReady = true
                 repeatMode = Player.REPEAT_MODE_ALL // Loop the video
+                volume = 0f
                 playWhenReady = true  // Tự động phát video
                 }
         }
