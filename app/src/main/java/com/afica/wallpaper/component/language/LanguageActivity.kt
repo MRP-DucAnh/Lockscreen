@@ -63,6 +63,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
             }
 
             if (!spManager.hasChosenLanguage()) {
+                spManager.setChosenLanguage()
                 startActivity(Intent(this, OnboardActivity::class.java))
             } else {
                 HomeActivity.startNewTask(this@LanguageActivity)
