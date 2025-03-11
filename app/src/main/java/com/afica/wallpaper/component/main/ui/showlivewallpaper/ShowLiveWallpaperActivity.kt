@@ -13,6 +13,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
+import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
+import com.afica.wallpaper.component.main.ui.showlivewallpaper.preview.LiveWallpaperPreviewActivity
 import com.afica.wallpaper.data.database.AppMemmory
 import com.afica.wallpaper.databinding.ActivityShowLiveWallpaperBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
@@ -54,6 +56,11 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
                 Toast.makeText(this, this.getString(R.string.path_empty), Toast.LENGTH_SHORT).show()
 //                viewModel.clearShareIntent()
             }
+        }
+
+        viewBinding.wallpaperframe.setSafeOnClickListener {
+            startActivity(Intent(this@ShowLiveWallpaperActivity, LiveWallpaperPreviewActivity::class.java))
+
         }
     }
 
@@ -104,4 +111,6 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
         super.onResume()
         viewModel.player.value?.playWhenReady = true  // Tiếp tục phát khi quay lại
     }
+
+
 }

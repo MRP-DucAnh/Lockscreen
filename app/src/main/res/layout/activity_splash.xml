@@ -17,7 +17,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:text="Wallpaper 4K"
+        android:text="Wallpaper"
         android:textColor="@color/text_color"
         android:textSize="45sp"
         />

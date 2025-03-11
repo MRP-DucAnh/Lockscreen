@@ -10,4 +10,6 @@ object AppMemmory {
     var currentImageGalleryPath:String =""
 
     var currentVideoPath: String = ""
+
+    var setWhichScreen:String ="HOME"
 }

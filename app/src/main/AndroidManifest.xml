@@ -6,7 +6,8 @@
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+
 
     <application
         android:name=".App"
@@ -20,10 +21,12 @@
         android:theme="@style/Theme.WifiPasswordShow"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
-
+        <activity
+            android:name=".component.main.ui.showlivewallpaper.preview.LiveWallpaperPreviewActivity"
+            android:exported="false" />
         <activity
             android:name=".component.main.ui.showlivewallpaper.ShowLiveWallpaperActivity"
-            android:exported="false">  <!-- Bổ sung dòng này -->
+            android:exported="false"> <!-- Bổ sung dòng này -->
 
         </activity>
 
@@ -42,6 +45,19 @@
                 android:resource="@xml/live_wallpaper" />
         </service>
 
+        <service
+            android:name=".utils.wallpaperhelper.VideoWallpaperService"
+            android:permission="android.permission.BIND_WALLPAPER"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/live_wallpaper2" />
+        </service>
+
 
         <activity
             android:name=".component.main.ui.showwallpaper.ShowWallpaperActivity"
@@ -55,7 +71,6 @@
         <activity
             android:name=".component.main.ui.onboard.OnboardActivity"
             android:exported="false" />
-
         <activity
             android:name=".component.language.LanguageActivity"
             android:exported="false" />
@@ -85,10 +100,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
-
-
     </application>
-
-
 
 </manifest>
