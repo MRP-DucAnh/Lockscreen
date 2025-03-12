@@ -55,7 +55,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
                }
                 2->{
                     DialogManager.showRatingDialog(this@SettingsActivity) { rating ->
-                        if (rating >= 5) {
+                        if (rating >= 4) {
                             openPlayStore()
                         }
                     }

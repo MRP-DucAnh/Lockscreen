@@ -72,7 +72,7 @@ class DialogManager {
                         if (dialog.isShowing) {
                             dialog.dismiss()
                         }
-                    }, 2000)
+                    }, 1000)
                 }
             }
 

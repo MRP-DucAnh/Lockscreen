@@ -42,6 +42,8 @@
                 android:textColor="@color/text_color"
                 android:textStyle="bold"
                 android:textSize="22sp"
+                android:layout_marginHorizontal="16dp"
+                android:textAlignment="center"
                 />
 
             <TextView
@@ -50,7 +52,10 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_color"
                 android:text="Change the wallpaper after certain interval"
+                android:layout_marginHorizontal="16dp"
+                android:textAlignment="center"
                 android:layout_marginTop="12dp"
+
                 />
         </LinearLayout>
 

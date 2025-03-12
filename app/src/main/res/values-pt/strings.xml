@@ -63,4 +63,6 @@
     <string name="dialog_title_permission_rationale">Permissão Necessária</string>
     <string name="dialog_description_permission_rationale">Esta permissão é necessária para o funcionamento correto do aplicativo. Deseja permitir?</string>
 
+    <string name="tv_done">Concluído</string>
+
 </resources>

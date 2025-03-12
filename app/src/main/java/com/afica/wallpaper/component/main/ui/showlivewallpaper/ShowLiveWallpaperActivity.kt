@@ -88,9 +88,9 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
             toolBar.btnRight.visibility = View.VISIBLE
             toolBar.btnLeft.visibility = View.VISIBLE
             toolBar.btnRight.setImageResource(R.drawable.show_share_icon)
-            toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
+            toolBar.tvTitle.visibility = View.GONE
             toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
-            toolBar.tvTitle.typeface = Typeface.createFromAsset(assets, "fonts/belanosima.ttf")
+
 
             toolBar.btnLeft.setOnClickListener { finish() }
             toolBar.btnRight.setSafeOnClickListener { viewModel.createShareIntent() }

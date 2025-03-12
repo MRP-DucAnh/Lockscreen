@@ -72,7 +72,7 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
             toolBar.btnRight.visibility = View.VISIBLE
             toolBar.btnLeft.visibility = View.VISIBLE
             toolBar.btnRight.setImageResource(R.drawable.show_share_icon)
-            toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
+            toolBar.tvTitle.visibility = View.GONE
             toolBar.btnRight.setImageTintList(
                 ColorStateList.valueOf(
                     resources.getColor(
@@ -81,7 +81,7 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
                     )
                 )
             )
-            toolBar.tvTitle.typeface = Typeface.createFromAsset(assets, "fonts/belanosima.ttf")
+
 
         }
 

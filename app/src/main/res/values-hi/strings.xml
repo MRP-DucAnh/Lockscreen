@@ -63,4 +63,6 @@
     <string name="dialog_title_permission_rationale">अनुमति आवश्यक</string>
     <string name="dialog_description_permission_rationale">इस ऐप को ठीक से काम करने के लिए इस अनुमति की आवश्यकता है। क्या आप इसे अनुमति देना चाहते हैं?</string>
 
+    <string name="tv_done">हो गया</string>
+
 </resources>
