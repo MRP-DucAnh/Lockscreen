@@ -7,72 +7,61 @@
     <string name="spanish" translatable="false">Espagnol</string>
     <string name="french" translatable="false">Français</string>
     <string name="portuguese" translatable="false">Portugais</string>
-
     <string name="search">Rechercher</string>
     <string name="language">Langue</string>
 
-    <!--    Tittle Tool bars-->
     <string name="toolbar_title_settings">Paramètres</string>
 
     <!-- Onboarding Titles -->
-    <string name="onboard_title_1">Changement automatique de fond d\'écran</string>
+    <string name="onboard_title_1">Importer des fonds d\'écran</string>
     <string name="onboard_title_2">Fonds d\'écran doubles</string>
-    <string name="onboard_title_3">Fonds d\'écran toute la journée</string>
+    <string name="onboard_title_3">Aperçu et définition du fond d\'écran</string>
 
     <!-- Onboarding Descriptions -->
-    <string name="onboard_desc_1">Changer le fond d\'écran après un certain intervalle</string>
+    <string name="onboard_desc_1">Choisissez votre fond d\'écran préféré</string>
     <string name="onboard_desc_2">Fonds d\'écran uniques pour l\'écran d\'accueil et l\'écran de verrouillage</string>
-    <string name="onboard_desc_3">Fonds d\'écran pour chaque heure de la journée</string>
+    <string name="onboard_desc_3">Aperçu et définissez votre fond d\'écran préféré</string>
 
-    <!-- Onboarding Button Texts -->
+
+
     <string name="onboard_btn_next">Suivant</string>
     <string name="onboard_btn_start">Commencer</string>
 
-    <!--    Settings Screen-->
     <string name="setting_language">Langue</string>
-    <string name="setting_ratingus">Évaluez-nous</string>
+    <string name="setting_ratingus">Évaluer l\'application</string>
     <string name="setting_privacy">Paramètres de confidentialité</string>
     <string name="setting_shareapp">Partager l\'application</string>
-    <string name="setting_terms">Conditions et services</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Bonjour, fragment vierge</string>
+    <string name="setting_terms">Conditions d\'utilisation</string>
 
-    <!--    bottom dialog set as-->
+    <string name="hello_blank_fragment">Bonjour, fragment vide</string>
+
     <string name="dialog_setas">Définir comme :</string>
     <string name="dialog_home">Écran d\'accueil</string>
     <string name="dialog_lock">Écran de verrouillage</string>
     <string name="dialog_both">Écran d\'accueil et écran de verrouillage</string>
 
-    <!--    preview-->
     <string name="apply">Appliquer</string>
     <string name="preview">Aperçu</string>
     <string name="setas">Définir comme</string>
 
-    <!--    home-->
     <string name="importwall">Importer des fonds d\'écran</string>
     <string name="importlive">Importer des fonds d\'écran animés</string>
 
-    <!--dialog-->
-    <string name="thanks_for_rating">Merci pour votre évaluation ! Nous apprécions vos retours.</string>
+    <string name="thanks_for_rating">Merci pour votre évaluation ! Nous apprécions vos commentaires.</string>
     <string name="choose_one">Choisissez-en un</string>
-    <string name="dialog_rating_title">Nous apprécierions beaucoup si vous pouviez nous évaluer.</string>
+    <string name="dialog_rating_title">Nous serions ravis que vous nous évaluiez.</string>
 
-    <!-- Dialog Warning -->
     <string name="dialog_title_video_too_large">Fichier vidéo trop volumineux</string>
-    <string name="dialog_description_video_too_large">La vidéo sélectionnée dépasse la limite de taille de fichier autorisée. Veuillez choisir une vidéo plus petite pour continuer.</string>
+    <string name="dialog_description_video_too_large">La vidéo sélectionnée dépasse la limite de taille autorisée. Veuillez choisir une vidéo plus petite.</string>
     <string name="dialog_button_cancel">Annuler</string>
-    <string name="dialog_button_go_setting">Supprimer</string>
+    <string name="dialog_button_go_setting">Aller aux paramètres</string>
 
-    <!--    ShowLiveWallpaperActivity-->
     <string name="path_empty">Le chemin de la vidéo est vide</string>
-
     <string name="wallpaper_description">Aperçu personnalisé</string>
 
-    <!-- Dialog titles and descriptions -->
-    <string name="dialog_title_permission_denied">Permission Denied</string>
-    <string name="dialog_description_permission_denied">The app requires this permission to function properly. Please grant permission in settings.</string>
-
-    <string name="dialog_title_permission_rationale">Permission Required</string>
-    <string name="dialog_description_permission_rationale">This permission is necessary for the app to work correctly. Do you want to allow it?</string>
+    <string name="dialog_title_permission_denied">Autorisation refusée</string>
+    <string name="dialog_description_permission_denied">L\'application a besoin de cette autorisation pour fonctionner correctement. Veuillez l\'accorder dans les paramètres.</string>
+    <string name="dialog_title_permission_rationale">Autorisation requise</string>
+    <string name="dialog_description_permission_rationale">Cette autorisation est nécessaire pour le bon fonctionnement de l\'application. Voulez-vous l\'autoriser ?</string>
 
 </resources>

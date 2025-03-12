@@ -21,7 +21,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:paddingHorizontal="66dp"
-        android:text="@string/preview"
+        android:text="@string/setas"
         android:gravity="center"
         android:background="@drawable/background_btn_purple"
         android:paddingVertical="16dp"
