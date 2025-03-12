@@ -5,6 +5,8 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.SyncStateContract
 import android.view.Gravity
 import android.view.View
@@ -57,6 +59,11 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
                     DialogManager.showRatingDialog(this@SettingsActivity) { rating ->
                         if (rating >= 4) {
                             openPlayStore()
+
+                            // Ẩn dialog sau 2 giây
+                            Handler(Looper.getMainLooper()).postDelayed({
+                                DialogManager.dismissRatingDialog()
+                            }, 2000)
                         }
                     }
                 }

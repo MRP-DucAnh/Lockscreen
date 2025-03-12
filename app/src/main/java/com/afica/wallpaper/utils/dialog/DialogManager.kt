@@ -19,6 +19,7 @@ import com.afica.wallpaper.databinding.DialogWarningBinding
 
 class DialogManager {
     companion object {
+        private var ratingDialog: Dialog? = null // Lưu dialog để có thể gọi dismiss()
         fun showRatingDialog(context: Context, onRatingSelected: (Int) -> Unit) {
             // Inflate the dialog layout
 
@@ -81,8 +82,14 @@ class DialogManager {
                 dialog.dismiss()
             }
 
+            ratingDialog = dialog // Lưu tham chiếu
             // Show the dialog
             dialog.show()
+        }
+
+        fun dismissRatingDialog() {
+            ratingDialog?.dismiss()
+            ratingDialog = null
         }
 
         fun showWarning(context: Context, title: String, message: String, onConfirm: () -> Unit, onCancel: () -> Unit){
