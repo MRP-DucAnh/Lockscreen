@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "409952314107",
+    "project_id": "lockscreen-63489",
+    "storage_bucket": "lockscreen-63489.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:409952314107:android:47dc73df4131e36d96065e",
+        "android_client_info": {
+          "package_name": "com.sorapop.lockscreenios.widgets"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAk849j0EPjf9k7YIOaxJBukxay7Y9X7tU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
