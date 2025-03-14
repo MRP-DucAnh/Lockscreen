@@ -6,6 +6,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import androidx.activity.viewModels
+import androidx.core.view.isVisible
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.MainActivity
@@ -14,6 +15,7 @@ import com.afica.wallpaper.component.main.ui.onboard.OnboardActivity
 import com.afica.wallpaper.databinding.ActivityLanguageBinding
 import com.afica.wallpaper.domain.layer.LanguageModel
 import com.afica.wallpaper.utils.LocaleHelper
+import com.afica.wallpaper.utils.NativeAdsUtils
 import com.afica.wallpaper.utils.SpManager
 import com.afica.wallpaper.utils.setAppLanguage
 import dagger.hilt.android.AndroidEntryPoint
@@ -105,5 +107,27 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
 
     override fun initData() {
         viewModel.loadListLanguage()
+    }
+
+    private fun initNativeAd() {
+        NativeAdsUtils.nativeLanguage1LiveData.observe(this) {
+            if (it != null) {
+                viewBinding.nativeAdView3.setNativeAd(it)
+                viewBinding.nativeAdView3.isVisible = true
+            } else {
+                viewBinding.nativeAdView3.isVisible = false
+            }
+        }
+    }
+
+    private fun initNativeAd2() {
+        NativeAdsUtils.nativeLanguage2LiveData.observe(this) {
+            if (it != null) {
+                viewBinding.nativeAdView1.setNativeAd(it)
+                viewBinding.nativeAdView1.isVisible = true
+            } else {
+                viewBinding.nativeAdView1.isVisible = false
+            }
+        }
     }
 }

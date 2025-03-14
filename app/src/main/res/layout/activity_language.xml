@@ -83,5 +83,24 @@
             android:layout_marginTop="@dimen/size10"
             />
 
+    <com.nth.adslib.LoadingNativeAdView3
+        android:id="@+id/nativeAdView3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+
+        />
+
+    <com.nth.adslib.LoadingNativeAdView1
+        android:id="@+id/nativeAdView1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
 
 </LinearLayout>
