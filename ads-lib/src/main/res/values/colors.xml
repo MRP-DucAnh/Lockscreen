@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gnt_ad_green">#4CAF50</color>
+    <color name="gnt_gray">#6C6C6C</color>
+    <color name="text_color_primary">#000000</color>
+    <color name="text_color_second">#000000</color>
+    <color name="home_shimmer_color">#C3C3C3</color>
+    <color name="text_color_cta">#FF8000</color>
+    <color name="text_color_cta_2">#FF8000</color>
+    <color name="gnt_white">#FFFFFF</color>
+    <color name="gnt_background">#FFFFFF</color>
+    <color name="stroke">#E1DFE0</color>
+</resources>
