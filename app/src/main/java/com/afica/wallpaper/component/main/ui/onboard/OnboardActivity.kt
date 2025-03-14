@@ -64,47 +64,67 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
         // Lắng nghe sự thay đổi của ViewPager2
         setViewPagerListener()
 
+
     }
 
-    override fun initData() {
-        super.initData()
-    }
 
     override fun initObserver() {
         super.initObserver()
-        viewModel.currentOnboardScreenLive.observe(this){
-            position ->
+        viewModel.currentOnboardScreenLive.observe(this) { position ->
+//            initMultiNativeAd(position) //gắn quảng cáo
             when (position) {
-                0 -> setupViewOb(
-                    getString(R.string.onboard_title_1),
-                    getString(R.string.onboard_desc_1),
-                    getString(R.string.onboard_btn_next)
-                )
-                1 -> setupViewOb(
-                    getString(R.string.onboard_title_2),
-                    getString(R.string.onboard_desc_2),
-                    getString(R.string.onboard_btn_next)
-                )
-                2 -> setupViewOb(
-                    getString(R.string.onboard_title_3),
-                    getString(R.string.onboard_desc_3),
-                    getString(R.string.onboard_btn_start)
-                )
+                0 -> {
+                    setupViewOb(
+                        getString(R.string.onboard_title_1),
+                        getString(R.string.onboard_desc_1),
+                        getString(R.string.onboard_btn_next)
+                    )
+                    initMultiNativeAd(0)
+                    hideViewsForFullScreenAds(false)
+                }
+
+                1 -> {
+                    setupViewOb(
+                        getString(R.string.onboard_title_2),
+                        getString(R.string.onboard_desc_2),
+                        getString(R.string.onboard_btn_next)
+                    )
+                    initMultiNativeAd(1)
+                    hideViewsForFullScreenAds(false)
+                }
+
+                2 -> {
+                    hideViewsForFullScreenAds(true)
+                }
+
+                3 -> {
+                    setupViewOb(
+                        getString(R.string.onboard_title_3),
+                        getString(R.string.onboard_desc_3),
+                        getString(R.string.onboard_btn_start)
+                    )
+                    hideViewsForFullScreenAds(false)
+                }
             }
 
         }
 
     }
 
+    private fun hideViewsForFullScreenAds(show: Boolean) {
+        viewBinding.activityViewFrame.isVisible = show
+    }
 
-    private fun setupViewOb(tv1 : String, tv2: String, textBtn:String){
+
+    private fun setupViewOb(tv1: String, tv2: String, textBtn: String) {
         viewBinding.tv1.text = tv1
         viewBinding.tv2.text = tv2
         viewBinding.nextBtn.text = textBtn
     }
 
     private fun setViewPagerListener() {
-        viewBinding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+        viewBinding.viewPager.registerOnPageChangeCallback(object :
+            ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
                 viewModel.setCurrent(position)

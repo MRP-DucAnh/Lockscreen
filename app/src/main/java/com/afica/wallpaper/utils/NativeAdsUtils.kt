@@ -14,6 +14,7 @@ object NativeAdsUtils {
     val nativeLanguage2LiveData: MutableLiveData<NativeAd?> = MutableLiveData()
     val nativeOnBoarding1LiveData: MutableLiveData<NativeAd?> = MutableLiveData()
     val nativeOnBoarding2LiveData: MutableLiveData<NativeAd?> = MutableLiveData()
+    val nativeOnBoardingFullScreenLiveData: MutableLiveData<NativeAd?> = MutableLiveData()
     val nativePermissionLiveData: MutableLiveData<NativeAd?> = MutableLiveData()
     val nativeCreateEventLiveData: MutableLiveData<NativeAd?> = MutableLiveData()
     val nativeEventDetailLiveData: MutableLiveData<NativeAd?> = MutableLiveData()
@@ -46,6 +47,19 @@ object NativeAdsUtils {
             },
             onLoadFail = {
                 nativeLanguage2LiveData.postValue(null)
+            })
+    }
+
+    fun loadNativeOnboardFullscreen(context: Context, isEnable: Boolean, isSecond: Boolean) {
+        val idAds =  BuildConfig.native_full_screen
+        NativeAdmobManager.loadAdMobAds(context,
+            isEnable,
+            idAds,
+            onLoadSuccess = {
+                nativeOnBoardingFullScreenLiveData.postValue(it)
+            },
+            onLoadFail = {
+                nativeOnBoardingFullScreenLiveData.postValue(null)
             })
     }
 

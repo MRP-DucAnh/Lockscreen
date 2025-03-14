@@ -8,8 +8,10 @@ class OnboardPagerAdapter(activity: AppCompatActivity) : FragmentStateAdapter(ac
     private val fragmentList = listOf(
         OnboardFragment.newInstance(0),
         OnboardFragment.newInstance(1),
-        OnboardFragment.newInstance(2)
+        OnboardFragment.newInstance(2),
+        OnboardFragment.newInstance(3)
     )
+
 
     override fun getItemCount(): Int = fragmentList.size
 
