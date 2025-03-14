@@ -14,9 +14,9 @@ plugins {
 //    id("com.google.gms.google-services")
 }
 
-//val adsConfig = rootProject.file("adsconfig.properties")
-//val adsConfigProperties = Properties()
-//adsConfigProperties.load(FileInputStream(adsConfig))
+val adsConfig = rootProject.file("adsconfig.properties")
+val adsConfigProperties = Properties()
+adsConfigProperties.load(FileInputStream(adsConfig))
 
 android {
     namespace = "com.afica.wallpaper"
@@ -24,7 +24,7 @@ android {
 
     defaultConfig {
         applicationId = "com.sorapop.lockscreenios.widgets"
-        minSdk = 23
+        minSdk = 26
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -106,41 +106,60 @@ android {
         )
     }
 
-//    flavorDimensions +="default"
-//    productFlavors {
-//        create("appDebug")  {
-//            manifestPlaceholders["ad_app_id"] = "ca-app-pub-3940256099942544~3347511713"
-//            buildConfigField("String", "inter_splash", adsConfigProperties.getProperty("inter_splash_debug"))
-//            buildConfigField("String", "inter_main", adsConfigProperties.getProperty("inter_main_debug"))
-//            buildConfigField("String", "appopen_resume", adsConfigProperties.getProperty("appopen_resume_debug"))
-//            buildConfigField("String", "native_main", adsConfigProperties.getProperty("native_main_debug"))
-//            buildConfigField("String", "native_setting", adsConfigProperties.getProperty("native_setting_debug"))
-//            buildConfigField("String", "reward_unlock_image", adsConfigProperties.getProperty("reward_unlock_image_debug"))
-//            buildConfigField("Boolean", "build_debug", "true")
-//        }
-//        create("appProduct") {
-//            // ADS CONFIG BEGIN
-//            manifestPlaceholders["ad_app_id"] = "ca-app-pub-3940256099942544~3347511713"
-//            buildConfigField("String", "inter_splash", adsConfigProperties.getProperty("inter_splash"))
-//            buildConfigField("String", "inter_main", adsConfigProperties.getProperty("inter_main"))
-//            buildConfigField("String", "appopen_resume", adsConfigProperties.getProperty("appopen_resume"))
-//            buildConfigField("String", "native_main", adsConfigProperties.getProperty("native_main"))
-//            buildConfigField("String", "native_setting", adsConfigProperties.getProperty("native_setting"))
-//            buildConfigField("String", "reward_unlock_image", adsConfigProperties.getProperty("reward_unlock_image"))
-//            // ADS CONFIG END
-//            buildConfigField ("Boolean", "build_debug", "false")
-//        }
-//    }
+    flavorDimensions +="default"
+    productFlavors {
+        create("appDebug") {
+            manifestPlaceholders["ad_app_id"] = "ca-app-pub-3940256099942544~3347511713"
+
+            buildConfigField("String", "inter_splash", adsConfigProperties.getProperty("inter_splash_debug"))
+            buildConfigField("String", "inter_splash_2f", adsConfigProperties.getProperty("inter_splash_2f_debug"))
+            buildConfigField("String", "native_language_1_1", adsConfigProperties.getProperty("native_language_1_1_debug"))
+            buildConfigField("String", "native_language_1_2", adsConfigProperties.getProperty("native_language_1_2_debug"))
+            buildConfigField("String", "native_onboarding1_1", adsConfigProperties.getProperty("native_onboarding1_1_debug"))
+            buildConfigField("String", "native_onboarding1_2", adsConfigProperties.getProperty("native_onboarding1_2_debug"))
+            buildConfigField("String", "appopen_resume", adsConfigProperties.getProperty("appopen_resume_debug"))
+            buildConfigField("String", "inter_home", adsConfigProperties.getProperty("inter_home_debug"))
+            buildConfigField("String", "native_feature", adsConfigProperties.getProperty("native_feature_debug"))
+            buildConfigField("String", "banner_splash", adsConfigProperties.getProperty("banner_splash_debug"))
+            buildConfigField("String", "native_full_screen", adsConfigProperties.getProperty("native_full_screen_debug"))
+            buildConfigField("String", "native_full_screen_2f", adsConfigProperties.getProperty("native_full_screen_2f_debug"))
+            buildConfigField("String", "banner_all", adsConfigProperties.getProperty("banner_all_debug"))
+
+            buildConfigField("Boolean", "build_debug", "true")
+        }
+
+        create("appProduct") {
+            manifestPlaceholders["ad_app_id"] = "ca-app-pub-7121787699260095~7434168279"
+
+            buildConfigField("String", "inter_splash", adsConfigProperties.getProperty("inter_splash"))
+            buildConfigField("String", "inter_splash_2f", adsConfigProperties.getProperty("inter_splash_2f"))
+            buildConfigField("String", "native_language_1_1", adsConfigProperties.getProperty("native_language_1_1"))
+            buildConfigField("String", "native_language_1_2", adsConfigProperties.getProperty("native_language_1_2"))
+            buildConfigField("String", "native_onboarding1_1", adsConfigProperties.getProperty("native_onboarding1_1"))
+            buildConfigField("String", "native_onboarding1_2", adsConfigProperties.getProperty("native_onboarding1_2"))
+            buildConfigField("String", "appopen_resume", adsConfigProperties.getProperty("appopen_resume"))
+            buildConfigField("String", "inter_home", adsConfigProperties.getProperty("inter_home"))
+            buildConfigField("String", "native_feature", adsConfigProperties.getProperty("native_feature"))
+            buildConfigField("String", "banner_splash", adsConfigProperties.getProperty("banner_splash"))
+            buildConfigField("String", "native_full_screen", adsConfigProperties.getProperty("native_full_screen"))
+            buildConfigField("String", "native_full_screen_2f", adsConfigProperties.getProperty("native_full_screen_2f"))
+            buildConfigField("String", "banner_all", adsConfigProperties.getProperty("banner_all"))
+
+            buildConfigField("Boolean", "build_debug", "false")
+        }
+    }
+
 }
 
 dependencies {
-
+    implementation(project(mapOf("path" to ":ads-lib")))
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.10.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("androidx.activity:activity:1.8.0")
     implementation("com.google.firebase:firebase-analytics:22.3.0")
+    implementation("com.google.firebase:firebase-config:22.1.0")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
@@ -149,8 +168,8 @@ dependencies {
     implementation("androidx.preference:preference-ktx:1.2.1")
 
     // hilt
-    implementation("com.google.dagger:hilt-android:2.48.1")
-    kapt("com.google.dagger:hilt-compiler:2.48.1")
+    implementation("com.google.dagger:hilt-android:2.55")
+    kapt("com.google.dagger:hilt-compiler:2.55")
 
     // rxkotlin
     implementation("io.reactivex.rxjava3:rxandroid:3.0.2")
@@ -209,6 +228,17 @@ dependencies {
     //Exo player for smoother video
     implementation ("com.google.android.exoplayer:exoplayer:2.19.0")
     implementation ("com.google.android.exoplayer:exoplayer-ui:2.19.0")
+
+    //FacebookSDK
+    implementation("com.facebook.android:facebook-android-sdk:16.0.0")
+
+    //Mediation
+    implementation("com.google.ads.mediation:facebook:6.14.0.0")
+
+    //mobile ads
+    implementation("com.google.android.gms:play-services-ads:24.1.0")
+    implementation("com.google.ads.mediation:pangle:6.5.0.4.1") //Pangle
+    implementation("com.google.ads.mediation:mintegral:16.9.41.1")
 
 }
 

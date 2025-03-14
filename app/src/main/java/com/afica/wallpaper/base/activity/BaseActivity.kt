@@ -13,13 +13,23 @@ import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import androidx.viewbinding.ViewBinding
+import com.afica.wallpaper.App
 import com.afica.wallpaper.R
 import com.afica.wallpaper.domain.layer.LanguageModel
+import com.afica.wallpaper.utils.FirebaseConfigManager
 import com.afica.wallpaper.utils.LocaleHelper
 import com.afica.wallpaper.utils.SpManager
+import com.afica.wallpaper.utils.dialog.DialogShowAdsLoading
+import com.nth.adslib.AdListener
+import com.nth.adslib.AdmobInterAdManager
 
 abstract class BaseActivity<V : ViewBinding> : AppCompatActivity() {
     lateinit var viewBinding: V
+
+    val firebaseConfigManager = FirebaseConfigManager.instance()
+    private val dialogShowAdsLoading by lazy {
+        DialogShowAdsLoading()
+    }
 
     lateinit var language: LanguageModel
     open fun onBack() {
@@ -150,4 +160,34 @@ abstract class BaseActivity<V : ViewBinding> : AppCompatActivity() {
         }
     }
 
+
+    fun showInterAd(
+        mInterAdManager: AdmobInterAdManager,
+        isEnable: Boolean,
+        preShowAd: (() -> Unit)? = null,
+        action: (() -> Unit)? = null,
+        showInter: (() -> Unit)? = null,
+        dismiss: (() -> Unit)? = null
+    ) {
+        if (isEnable && mInterAdManager.isAvailableAds()) {
+            preShowAd?.invoke()
+            dialogShowAdsLoading.apply {
+                onDismissDialog = {
+                    mInterAdManager.registerListener(object : AdListener {
+                        override fun onAdDismiss() {
+                            dismiss?.invoke()
+                            App.instance?.isShowLoadingAd = false
+                        }
+                    })
+                    showInter?.invoke()
+                    App.instance?.isShowLoadingAd = true
+                    mInterAdManager.showAds(this@BaseActivity)
+                }
+                showDialog(supportFragmentManager)
+            }
+        } else {
+            App.instance?.isShowLoadingAd = false
+            action?.invoke()
+        }
+    }
 }

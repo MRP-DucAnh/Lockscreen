@@ -18,9 +18,12 @@ class App : Application() {
     @Inject
     lateinit var spManager: SpManager
 
+    var isShowLoadingAd = false
     companion object {
         @SuppressLint("StaticFieldLeak")
         var context: Context? = null
+        private var INSTACE: App? = null
+        val instance get() = INSTACE
     }
 
     override fun onCreate() {

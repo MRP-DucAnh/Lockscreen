@@ -57,6 +57,12 @@ class SpManager(private val preferences: SharedPreferences) {
         preferences.edit().putBoolean(Constant.KEY_SP_HAS_CHOSEN_LANGUAGE, true).apply()
     }
 
+    fun putBoolean(key: String, value: Boolean) {
+        val editor = preferences.edit()
+        editor.putBoolean(key, value)
+        editor.apply()
+    }
+
 
 
 }

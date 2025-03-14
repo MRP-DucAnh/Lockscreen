@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">Wallpaper</string>
+    <string name="facebook_app_id" translatable="false">570472572678042</string>
+    <string name="facebook_client_token" translatable="false">d9b28254c620cc56bb347970a571cada</string>
 
     <string name="english" translatable="false">English</string>
     <string name="vietnamese" translatable="false">Vietnamese</string>
@@ -9,6 +11,8 @@
     <string name="portuguese" translatable="false">Portuguese</string>
     <string name="search" translatable="false">Search</string>
     <string name="language" translatable="false">Language</string>
+
+    <string name="loading_ads" translatable="false">Loading ads…</string>
 
     <!--    Tittle Tool bars-->
     <string name="toolbar_title_settings">Settings</string>
