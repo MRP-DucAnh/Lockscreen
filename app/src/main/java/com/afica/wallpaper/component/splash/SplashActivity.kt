@@ -4,6 +4,8 @@ import android.animation.ValueAnimator
 import android.content.Intent
 import android.util.Log
 import androidx.core.animation.addListener
+import androidx.core.view.isVisible
+import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.language.LanguageActivity
 import com.afica.wallpaper.component.main.MainActivity

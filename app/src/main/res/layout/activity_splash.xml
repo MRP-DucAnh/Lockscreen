@@ -20,6 +20,15 @@
         app:layout_constraintBottom_toBottomOf="parent"
         />
 
+    <com.nth.adslib.LoadingBannerAdView
+        android:id="@+id/adView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+
     <!--    <RelativeLayout-->
     <!--        android:layout_width="match_parent"-->
     <!--        android:layout_height="wrap_content"-->
@@ -68,4 +77,6 @@
     <!--        app:indicatorColor="@android:color/holo_red_light"-->
     <!--        android:layout_alignParentBottom="true"-->
     <!--        />-->
+
+
 </androidx.constraintlayout.widget.ConstraintLayout>
