@@ -10,6 +10,7 @@ import com.afica.wallpaper.component.main.MainActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.onboard.OnboardActivity
 import com.afica.wallpaper.databinding.ActivitySplashBinding
+import com.afica.wallpaper.di.AppOpenAd
 import com.afica.wallpaper.di.SplashAd2fInter
 import com.afica.wallpaper.di.SplashAdInter
 import com.afica.wallpaper.utils.Constant
@@ -23,6 +24,8 @@ import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import com.nth.adslib.AdmobInterAdManager
+import com.nth.adslib.AppOpenAdManager
+import com.nth.adslib.BannerAdmobManager
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Timer
 import java.util.concurrent.atomic.AtomicBoolean
@@ -52,6 +55,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     lateinit var splashHighInterAdManager: AdmobInterAdManager
     private var isMobileAdsInitializeCalled = AtomicBoolean(false)
     private lateinit var consentInformation: ConsentInformation
+
+    @AppOpenAd
+    @Inject
+    lateinit var appOpenAdManager: AppOpenAdManager
 
     override fun provideViewBinding(): ActivitySplashBinding =
         ActivitySplashBinding.inflate(layoutInflater)
@@ -176,8 +183,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         MobileAds.setRequestConfiguration(configuration)
         loadSplashHighInter()
         loadLanguageNativeAd()
-//        initBannerAd()
-//        loadAppOpenAd()
+        initBannerAd()
+        loadAppOpenAd()
     }
 
     private fun loadSplashHighInter() {
@@ -229,6 +236,29 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         val isSecond = spManager.hasChosenLanguage()
         NativeAdsUtils.loadNativeLanguage1(this, firebaseConfigManager.adConfig.enableNativeLanguage, isSecond)
         NativeAdsUtils.loadNativeLanguage2(this, firebaseConfigManager.adConfig.enableNativeLanguageS2, isSecond)
+    }
+
+    //load on ads open resume
+    private fun loadAppOpenAd() {
+        appOpenAdManager.loadAd(this, true, loadFail = {
+
+        })
+    }
+
+    //load banner ads (banner_splash)
+    private fun initBannerAd() {
+        val bannerView = viewBinding.adView.getBannerView()
+        BannerAdmobManager.loadAdMobAds(this,
+            bannerView,
+            firebaseConfigManager.adConfig.enableBannerSplash,
+            BuildConfig.banner_splash, false,
+            onLoadSuccess = {
+                viewBinding.adView.isVisible = true
+                viewBinding.adView.setShowAd()
+            },
+            onLoadFail = {
+                viewBinding.adView.isVisible = false
+            })
     }
 
 }

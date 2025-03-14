@@ -9,3 +9,11 @@ annotation class SplashAdInter
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class SplashAd2fInter
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class AppOpenAd
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class HomeAdInter

@@ -45,11 +45,11 @@ object AppModule {
         return AdmobInterAdManager(BuildConfig.inter_splash_2f, context = context, false)
     }
 
-    //    @AppOpenAd
-//    @Provides
-//    fun provideAppOpenAdManager(): AppOpenAdManager {
-//        return AppOpenAdManager(BuildConfig.app_open)
-//    }
+    @AppOpenAd
+    @Provides
+    fun provideAppOpenAdManager(): AppOpenAdManager {
+        return AppOpenAdManager(BuildConfig.appopen_resume)
+    }
 
 //    @HomeAdInter
 //    @Provides
