@@ -13,7 +13,9 @@
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@color/background_color"
+        >
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/middle"
@@ -56,7 +58,7 @@
                 android:layout_marginStart="@dimen/size8"
                 android:ellipsize="end"
                 android:maxLines="2"
-                android:textColor="@color/gnt_gray"
+                android:textColor="@color/gnt_white"
                 android:textSize="@dimen/size11"
                 android:visibility="visible"
                 app:layout_constraintBottom_toBottomOf="parent"

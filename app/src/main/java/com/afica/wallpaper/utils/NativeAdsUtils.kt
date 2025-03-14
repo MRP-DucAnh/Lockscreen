@@ -50,7 +50,7 @@ object NativeAdsUtils {
     }
 
     fun loadNativeOnBoarding1(context: Context, isEnable: Boolean, isSecond: Boolean) {
-        val idAds = if (isSecond) BuildConfig.native_onboarding1_1 else BuildConfig.native_onboarding1_2
+        val idAds = if (isSecond) BuildConfig.native_onboarding1_1 else BuildConfig.native_onboarding_2_1
         NativeAdmobManager.loadAdMobAds(context,
             isEnable,
             idAds,
@@ -62,18 +62,46 @@ object NativeAdsUtils {
             })
     }
 
-//    fun loadNativeOnBoarding2(context: Context, isEnable: Boolean, isSecond: Boolean) {
-//        val idAds = if (isSecond) BuildConfig.native_onboarding_22 else BuildConfig.native_onboarding_12
-//        NativeAdmobManager.loadAdMobAds(context,
-//            isEnable,
-//            idAds,
-//            onLoadSuccess = {
-//                nativeOnBoarding2LiveData.postValue(it)
-//            },
-//            onLoadFail = {
-//                nativeOnBoarding2LiveData.postValue(null)
-//            })
-//    }
+    fun loadNativeOnBoarding2(context: Context, isEnable: Boolean, isSecond: Boolean) {
+        val idAds = if (isSecond) BuildConfig.native_onboarding1_2 else BuildConfig.native_onboarding_2_2
+        NativeAdmobManager.loadAdMobAds(context,
+            isEnable,
+            idAds,
+            onLoadSuccess = {
+                nativeOnBoarding2LiveData.postValue(it)
+            },
+            onLoadFail = {
+                nativeOnBoarding2LiveData.postValue(null)
+            })
+    }
+
+    private fun loadFullscreenOnboarding(context: Context, isEnable: Boolean, isSecond: Boolean) {
+        val idAds = if (isSecond) BuildConfig.native_full_screen_2_1 else BuildConfig.native_full_screen
+        NativeAdmobManager.loadFullscreenAds(context,
+            isEnable,
+            idAds,
+            onLoadSuccess = {
+                nativeFullScreenLiveData.postValue(it)
+            },
+            onLoadFail = {
+                nativeFullScreenLiveData.postValue(null)
+            })
+    }
+
+    fun loadFullscreen2fOnboarding(context: Context, isEnable: Boolean, isSecond: Boolean) {
+        val idAds = if (isSecond) BuildConfig.native_full_screen_2f_2 else BuildConfig.native_full_screen_2f
+        NativeAdmobManager.loadFullscreenAds(context,
+            isEnable,
+            idAds,
+            onLoadSuccess = {
+                nativeFullScreen2fLiveData.postValue(it)
+            },
+            onLoadFail = {
+                loadFullscreenOnboarding(context, isEnable, isSecond)
+                nativeFullScreen2fLiveData.postValue(null)
+            })
+    }
+
 //
 //    fun loadNativePermission(context: Context, isEnable: Boolean) {
 //        NativeAdmobManager.loadAdMobAds(context,

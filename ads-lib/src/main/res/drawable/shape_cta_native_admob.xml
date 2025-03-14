@@ -4,5 +4,5 @@
 
     <corners android:radius="@dimen/size30" />
     <solid
-        android:color="@color/text_color_cta" />
+        android:color="@color/btn_color" />
 </shape>
