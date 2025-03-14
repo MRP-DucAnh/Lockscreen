@@ -32,7 +32,6 @@ object AppModule {
     }
 
 
-
     @SplashAdInter
     @Provides
     fun provideSplashAdInterManager(@ApplicationContext context: Context): AdmobInterAdManager {
@@ -51,11 +50,11 @@ object AppModule {
         return AppOpenAdManager(BuildConfig.appopen_resume)
     }
 
-//    @HomeAdInter
-//    @Provides
-//    fun provideHomeAdInterManager(@ApplicationContext context: Context): AdmobInterAdManager {
-//        return AdmobInterAdManager(BuildConfig.inter_home, context = context, true)
-//    }
+    @HomeAdInter
+    @Provides
+    fun provideHomeAdInterManager(@ApplicationContext context: Context): AdmobInterAdManager {
+        return AdmobInterAdManager(BuildConfig.inter_home, context = context, true)
+    }
 
 
 //    @Provides

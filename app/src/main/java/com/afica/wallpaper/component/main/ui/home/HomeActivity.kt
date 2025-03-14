@@ -19,6 +19,7 @@ import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaper
 import com.afica.wallpaper.component.main.ui.showwallpaper.ShowWallpaperActivity
 import com.afica.wallpaper.data.database.AppMemmory
 import com.afica.wallpaper.databinding.ActivityHomeBinding
+import com.afica.wallpaper.di.HomeAdInter
 import com.afica.wallpaper.utils.FileManager
 import com.afica.wallpaper.utils.ImagePicker
 import com.afica.wallpaper.utils.VideoPicker
@@ -28,12 +29,18 @@ import com.fondesa.kpermissions.request.PermissionRequest
 import com.fondesa.kpermissions.allGranted
 import com.fondesa.kpermissions.anyPermanentlyDenied
 import com.fondesa.kpermissions.anyShouldShowRationale
+import com.nth.adslib.AdmobInterAdManager
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class HomeActivity : BaseActivity<ActivityHomeBinding>()
 //    , PermissionRequest.Listener
 {
+    @HomeAdInter
+    @Inject
+    lateinit var mInterAdManager: AdmobInterAdManager
+
 
     companion object {
         fun startNewTask(activity: Activity) {
@@ -77,6 +84,9 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         // Đăng ký listener cho permission request
 //        permissionRequest.addListener(this)
 
+        //        load quảng cáo Inter_home
+        mInterAdManager.loadAds()
+
         // Xóa ảnh đã chọn trước đó
         FileManager.deleteAllImages(this)
 
@@ -85,21 +95,28 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         videoPicker = VideoPicker(this)
 
         viewBinding.apply {
-            importBtn.setOnClickListener{
+            importBtn.setOnClickListener {
                 imagePicker.pickImage { imagePath ->
                     AppMemmory.currentImagePath = imagePath
-                    startActivity(Intent(this@HomeActivity, ShowWallpaperActivity::class.java))
+                    showInterAd(
+                        mInterAdManager,
+                        firebaseConfigManager.adConfig.enableInterHome,
+                        action = { startShowWallpaperActivity() },
+                        dismiss = { startShowWallpaperActivity() }
+                    )
                 }
             }
 
-            importLiveBtn.setOnClickListener{
+            importLiveBtn.setOnClickListener {
                 videoPicker.pickVideo { videoPath ->
                     AppMemmory.currentVideoPath = videoPath
-                    startActivity(Intent(this@HomeActivity, ShowLiveWallpaperActivity::class.java))
+                    showInterAd(
+                        mInterAdManager,
+                        firebaseConfigManager.adConfig.enableInterHome,
+                        action = { startShowLiveWallpaperActivity() },
+                        dismiss = { startShowLiveWallpaperActivity() }
+                    )
                 }
-
-
-
             }
         }
 
@@ -213,4 +230,14 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
             startActivity(Intent(this@HomeActivity, SettingsActivity::class.java))
         }
     }
+
+    private fun startShowWallpaperActivity() {
+        startActivity(Intent(this@HomeActivity, ShowWallpaperActivity::class.java))
+    }
+
+    private fun startShowLiveWallpaperActivity() {
+        startActivity(Intent(this@HomeActivity, ShowLiveWallpaperActivity::class.java))
+    }
+
+
 }
