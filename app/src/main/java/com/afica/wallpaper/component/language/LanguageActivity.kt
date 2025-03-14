@@ -35,8 +35,6 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     }
 
     override fun initViews() {
-
-
         viewBinding.rclLanguage.adapter = languageAdapter
         languageAdapter.onClick = {
             languageAdapter.selectLanguage(it.languageCode)
@@ -73,22 +71,6 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
             }
 
         }
-
-
-        viewBinding.edSearch.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-
-            }
-
-            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                viewModel.search(viewBinding.edSearch.text.toString())
-            }
-
-            override fun afterTextChanged(p0: Editable?) {
-
-            }
-
-        })
     }
 
     override fun initObserver() {
@@ -133,4 +115,13 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
             }
         }
     }
+
+    private fun loadOnBoardingNativeAd() {
+        val isSecond = spManager.hasChosenLanguage()
+        NativeAdsUtils.loadFullscreen2fOnboarding(this, firebaseConfigManager.adConfig.enableNativeFullscreen, isSecond)
+        NativeAdsUtils.loadNativeOnBoarding1(this, firebaseConfigManager.adConfig.enableNativeOnBoarding, isSecond)
+        NativeAdsUtils.loadNativeOnBoarding2(this, firebaseConfigManager.adConfig.enableNativeOnBoarding, isSecond)
+    }
+
+
 }

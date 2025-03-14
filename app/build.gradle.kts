@@ -130,6 +130,13 @@ android {
             buildConfigField("String", "native_full_screen", adsConfigProperties.getProperty("native_full_screen_debug"))
             buildConfigField("String", "native_full_screen_2f", adsConfigProperties.getProperty("native_full_screen_2f_debug"))
             buildConfigField("String", "banner_all", adsConfigProperties.getProperty("banner_all_debug"))
+            buildConfigField("String", "native_language_2_1", adsConfigProperties.getProperty("native_language_1_1_debug"))
+            buildConfigField("String", "native_language_2_2", adsConfigProperties.getProperty("native_language_1_2_debug"))
+            buildConfigField("String", "native_onboarding_2_1", adsConfigProperties.getProperty("native_onboarding1_1_debug"))
+            buildConfigField("String", "native_onboarding_2_2", adsConfigProperties.getProperty("native_onboarding1_2_debug"))
+            buildConfigField("String", "native_full_screen_2_1", adsConfigProperties.getProperty("native_full_screen_debug"))
+            buildConfigField("String", "native_full_screen_2f_2", adsConfigProperties.getProperty("native_full_screen_2f_debug"))
+            buildConfigField("String", "native_feature_2", adsConfigProperties.getProperty("native_feature_debug"))
 
             buildConfigField("Boolean", "build_debug", "true")
         }
@@ -150,10 +157,18 @@ android {
             buildConfigField("String", "native_full_screen", adsConfigProperties.getProperty("native_full_screen"))
             buildConfigField("String", "native_full_screen_2f", adsConfigProperties.getProperty("native_full_screen_2f"))
             buildConfigField("String", "banner_all", adsConfigProperties.getProperty("banner_all"))
+            buildConfigField("String", "native_language_2_1", adsConfigProperties.getProperty("native_language_2_1"))
+            buildConfigField("String", "native_language_2_2", adsConfigProperties.getProperty("native_language_2_2"))
+            buildConfigField("String", "native_onboarding_2_1", adsConfigProperties.getProperty("native_onboarding_2_1"))
+            buildConfigField("String", "native_onboarding_2_2", adsConfigProperties.getProperty("native_onboarding_2_2"))
+            buildConfigField("String", "native_full_screen_2_1", adsConfigProperties.getProperty("native_full_screen_2_1"))
+            buildConfigField("String", "native_full_screen_2f_2", adsConfigProperties.getProperty("Native_full_screen_2f_2"))
+            buildConfigField("String", "native_feature_2", adsConfigProperties.getProperty("native_feature_2"))
 
             buildConfigField("Boolean", "build_debug", "false")
         }
     }
+
 
 }
 

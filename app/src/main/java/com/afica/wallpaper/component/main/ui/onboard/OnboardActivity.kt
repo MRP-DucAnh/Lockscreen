@@ -4,12 +4,14 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.core.view.isVisible
 import androidx.viewpager2.widget.ViewPager2
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.databinding.ActivityOnboardBinding
+import com.afica.wallpaper.utils.NativeAdsUtils
 import com.afica.wallpaper.utils.SpManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -110,6 +112,63 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
         })
     }
 
+    //gắn quảng cáo cho onboard
+    private fun initMultiNativeAd(position: Int) {
+        when (position) {
+            0 -> {
+                initNativeOnboarding1()
+            }
+
+            1 -> {
+                initNativeOnboarding2()
+            }
+
+            2 -> {
+
+            }
+
+        }
+    }
+
+
+    private fun initNativeOnboarding1() {
+//        visibleNextButton(true)
+        NativeAdsUtils.nativeOnBoarding1LiveData.observe(this) {
+            if (it != null) {
+                viewBinding.nativeAdView.setNativeAd(it)
+                viewBinding.nativeAdView.isVisible = true
+            } else {
+                viewBinding.nativeAdView.isVisible = false
+            }
+        }
+    }
+
+    private fun initNativeOnboarding2() {
+//        visibleNextButton(true)
+        NativeAdsUtils.nativeOnBoarding1LiveData.observe(this) {
+            if (it != null) {
+                viewBinding.nativeAdView.setNativeAd(it)
+                viewBinding.nativeAdView.isVisible = true
+            } else {
+                viewBinding.nativeAdView.isVisible = false
+            }
+        }
+    }
+
+    //xử lý load trước quảng cáo fullscreen ở màn ob3
+    override fun initData() {
+        super.initData()
+        loadNativeAds()
+    }
+
+    private fun loadNativeAds() {
+        NativeAdsUtils.loadNativeOnboardFullscreen(this, isEnable = true, isSecond = false)
+    }
+
+//    private fun visibleNextButton(isVisible:Boolean){
+//        viewBinding.nextBtn.isVisible = isVisible
+//        viewBinding.dotsIndicator.isVisible = isVisible
+//    }
 
 
 }
