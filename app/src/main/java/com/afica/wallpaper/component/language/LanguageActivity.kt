@@ -43,6 +43,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
             languageAdapter.selectedLanguage()?.let { languageModel ->
                 selectLanguageModel = languageModel
             }
+            initNativeAd2()
         }
 
         viewBinding.toolBar.btnLeft.setOnClickListener {
@@ -103,6 +104,8 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
                 viewModel.listLanguage = it
             }
         }
+
+        initNativeAd()
     }
 
     override fun initData() {
