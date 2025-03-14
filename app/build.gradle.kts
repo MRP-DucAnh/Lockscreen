@@ -59,6 +59,12 @@ android {
             )
         }
     }
+// sửa lỗi ngôn ngữ
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
 
     signingConfigs {
         create("release"){
