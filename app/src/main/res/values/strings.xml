@@ -21,6 +21,7 @@
     <string name="confirm_exit" translatable="false">Do you want to exit?</string>
     <string name="exit" translatable="false">Exit</string>
     <string name="contain_ads" translatable="false">This action may contain advertising</string>
+    <string name="select_language_error">Please select language</string>
 
     <!--    Tittle Tool bars-->
     <string name="toolbar_title_settings">Settings</string>

@@ -54,8 +54,12 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
 //        viewBinding.toolBar.tvTitle.typeface = Typeface.createFromAsset(assets,"fonts/bevietnampro.ttf")
 
 //        viewBinding.toolBar.btnRight.setImageResource(R.drawable.ic_done)
+        if(!spManager.hasChosenLanguage()){
+            viewBinding.toolBar.btnLeft.isVisible =false
+        }
 
         viewBinding.doneBtn.setOnClickListener {
+            if (languageAdapter.dataSet.find { it.selected } != null) {
             selectLanguageModel?.let { language ->
                 spManager.saveLanguage(language)
                 LocaleHelper.setLocale(
@@ -69,23 +73,32 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
             } else {
                 HomeActivity.startNewTask(this@LanguageActivity)
             }
+            }else{
+                showToast(resources.getString(R.string.select_language_error))
+            }
 
         }
     }
 
     override fun initObserver() {
-        viewModel.listLanguageLive.observe(this) {
-            languageAdapter.setData(ArrayList(it))
-            // Lấy ngôn ngữ hiện tại từ SharedPreferences
-            val currentLanguage = spManager.getLanguage()
-            languageAdapter.selectLanguage(currentLanguage.languageCode)
+        viewModel.listLanguageLive.observe(this) { languages ->
+            languageAdapter.setData(ArrayList(languages))
 
-            // Cập nhật selectLanguageModel ngay lập tức
-            selectLanguageModel = currentLanguage
+            if (spManager.hasChosenLanguage()) {
+                // Nếu đã chọn ngôn ngữ trước đó, giữ nguyên logic cũ
+                val currentLanguage = spManager.getLanguage()
+                languageAdapter.selectLanguage(currentLanguage.languageCode)
+                selectLanguageModel = currentLanguage
+            } else {
+                // Nếu lần đầu tiên vào app, không chọn ngôn ngữ nào
+                selectLanguageModel = null
+            }
+
             if (viewModel.listLanguage == null) {
-                viewModel.listLanguage = it
+                viewModel.listLanguage = languages
             }
         }
+
 
         initNativeAd()
     }
