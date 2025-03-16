@@ -22,12 +22,16 @@ class OnboardFragment : BaseFragment<FragmentOnboardBinding>() {
     private val viewModel: OnboardViewModel by activityViewModels() // <-- Dùng chung ViewModel với Activity
     private var nativeAd: NativeAd? = null
 
+    // Lấy vị trí từ arguments, mặc định là 0 nếu không có giá trị
+    private val position: Int
+        get() = arguments?.getInt("position", 0) ?: 0
 
     companion object {
         fun newInstance(position: Int): OnboardFragment {
             val fragment = OnboardFragment()
-            val args = Bundle()
-            args.putInt("position", position)
+            val args = Bundle().apply {
+                putInt("position", position)
+            }
             fragment.arguments = args
             return fragment
         }
@@ -37,49 +41,32 @@ class OnboardFragment : BaseFragment<FragmentOnboardBinding>() {
         return FragmentOnboardBinding.inflate(layoutInflater)
     }
 
-    override fun initObserver() {
-        super.initObserver()
-        // Quan sát giá trị của currentOnboardScreenLive để cập nhật ảnh
-        viewModel.currentOnboardScreenLive.observe(viewLifecycleOwner) { position ->
-            when (position) {
-                0 -> {
-                    viewBinding.topImg.setImageResource(R.drawable.onboard_top_img_1)
-                    showNativeFullScreenAd(false)
-                }
-
-                1 -> {
-                    viewBinding.topImg.setImageResource(R.drawable.onboard_top_img_2)
-                    showNativeFullScreenAd(false)
-
-                }
-
-                2->{
-                    showNativeFullScreenAd(true)
-                }
-
-                3 -> {
-                    viewBinding.topImg.setImageResource(R.drawable.onboard_top_img_3)
-                    showNativeFullScreenAd(false)
-                }
-
-                else -> viewBinding.topImg.setImageResource(R.drawable.onboard_top_img_1)
-            }
-        }
-
-
-
-        // Quan sát LiveData của quảng cáo
-        NativeAdsUtils.nativeOnBoardingFullScreenLiveData.observe(viewLifecycleOwner) {
-            nativeAd = it
-            showNativeFullScreenAd(it != null)
+    override fun initViews() {
+        super.initViews()
+        // Cập nhật UI dựa vào vị trí
+        when (position) {
+            0 -> viewBinding.topImg.setImageResource(R.drawable.onboard_top_img_1)
+            1 -> viewBinding.topImg.setImageResource(R.drawable.onboard_top_img_2)
+            2 -> {showNativeFullScreenAd(true)
+            viewBinding.activityViewFrame.isVisible = false
+            }// Hiển thị quảng cáo ở vị trí 2}
+            3 -> viewBinding.topImg.setImageResource(R.drawable.onboard_top_img_3)
+            else -> viewBinding.topImg.setImageResource(R.drawable.onboard_top_img_1)
         }
     }
 
 
+
+
     private fun showNativeFullScreenAd(isShow: Boolean) {
         viewBinding.nativeAdView.isVisible = isShow
-        nativeAd?.let { viewBinding.nativeAdView.setNativeAd(it) }
-        viewBinding.topImg.isVisible = isShow
+        if (isShow){
+            NativeAdsUtils.nativeFullScreen2fLiveData.observe(viewLifecycleOwner) {
+                nativeAd = it
+                nativeAd?.let { viewBinding.nativeAdView.setNativeAd(it) }
+            }
+        }
+        viewBinding.topImg.isVisible = !isShow
     }
 
 }

@@ -35,6 +35,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     }
 
     override fun initViews() {
+        loadOnBoardingNativeAd()
         viewBinding.rclLanguage.adapter = languageAdapter
         languageAdapter.onClick = {
             languageAdapter.selectLanguage(it.languageCode)
@@ -64,7 +65,6 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
             }
 
             if (!spManager.hasChosenLanguage()) {
-                spManager.setChosenLanguage()
                 startActivity(Intent(this, OnboardActivity::class.java))
             } else {
                 HomeActivity.startNewTask(this@LanguageActivity)
@@ -92,6 +92,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
 
     override fun initData() {
         viewModel.loadListLanguage()
+
     }
 
     private fun initNativeAd() {

@@ -53,6 +53,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
                 viewBinding.viewPager.currentItem = nextPosition
             } else {
                 spManager.saveOnBoarding()
+                spManager.setChosenLanguage()
                 startActivity(Intent(this, HomeActivity::class.java))
             }
         }
@@ -81,6 +82,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
                     )
                     initMultiNativeAd(0)
                     hideViewsForFullScreenAds(false)
+                    viewBinding.nativeAdView.isVisible = true
                 }
 
                 1 -> {
@@ -91,10 +93,12 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
                     )
                     initMultiNativeAd(1)
                     hideViewsForFullScreenAds(false)
+                    viewBinding.nativeAdView.isVisible = true
                 }
 
                 2 -> {
                     hideViewsForFullScreenAds(true)
+                    viewBinding.nativeAdView.isVisible = false
                 }
 
                 3 -> {
@@ -104,6 +108,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
                         getString(R.string.onboard_btn_start)
                     )
                     hideViewsForFullScreenAds(false)
+                    viewBinding.nativeAdView.isVisible = false
                 }
             }
 
@@ -111,8 +116,8 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
 
     }
 
-    private fun hideViewsForFullScreenAds(show: Boolean) {
-        viewBinding.activityViewFrame.isVisible = show
+    private fun hideViewsForFullScreenAds(hide: Boolean) {
+        viewBinding.activityViewFrame.isVisible = !hide
     }
 
 
@@ -138,15 +143,9 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
             0 -> {
                 initNativeOnboarding1()
             }
-
             1 -> {
                 initNativeOnboarding2()
             }
-
-            2 -> {
-
-            }
-
         }
     }
 
@@ -165,7 +164,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
 
     private fun initNativeOnboarding2() {
 //        visibleNextButton(true)
-        NativeAdsUtils.nativeOnBoarding1LiveData.observe(this) {
+        NativeAdsUtils.nativeOnBoarding2LiveData.observe(this) {
             if (it != null) {
                 viewBinding.nativeAdView.setNativeAd(it)
                 viewBinding.nativeAdView.isVisible = true
@@ -175,20 +174,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
         }
     }
 
-    //xử lý load trước quảng cáo fullscreen ở màn ob3
-    override fun initData() {
-        super.initData()
-        loadNativeAds()
-    }
 
-    private fun loadNativeAds() {
-        NativeAdsUtils.loadNativeOnboardFullscreen(this, isEnable = true, isSecond = false)
-    }
-
-//    private fun visibleNextButton(isVisible:Boolean){
-//        viewBinding.nextBtn.isVisible = isVisible
-//        viewBinding.dotsIndicator.isVisible = isVisible
-//    }
 
 
 }
