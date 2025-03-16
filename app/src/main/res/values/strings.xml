@@ -14,6 +14,14 @@
 
     <string name="loading_ads" translatable="false">Loading ads…</string>
 
+<!--system-->
+    <string name="network_error_message" translatable="false">No network connection, please try again!</string>
+    <string name="network_error" translatable="false">Network error</string>
+    <string name="try_again" translatable="false">Try again</string>
+    <string name="confirm_exit" translatable="false">Do you want to exit?</string>
+    <string name="exit" translatable="false">Exit</string>
+    <string name="contain_ads" translatable="false">This action may contain advertising</string>
+
     <!--    Tittle Tool bars-->
     <string name="toolbar_title_settings">Settings</string>
 

@@ -1,11 +1,13 @@
 package com.afica.wallpaper.component.splash
 
 import android.animation.ValueAnimator
+import android.content.DialogInterface
 import android.content.Intent
 import android.util.Log
 import androidx.core.animation.addListener
 import androidx.core.view.isVisible
 import com.afica.wallpaper.BuildConfig
+import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.language.LanguageActivity
 import com.afica.wallpaper.component.main.MainActivity
@@ -16,9 +18,12 @@ import com.afica.wallpaper.di.AppOpenAd
 import com.afica.wallpaper.di.SplashAd2fInter
 import com.afica.wallpaper.di.SplashAdInter
 import com.afica.wallpaper.utils.Constant
+import com.afica.wallpaper.utils.FirebaseConfigManager
 import com.afica.wallpaper.utils.Logger
 import com.afica.wallpaper.utils.NativeAdsUtils
 import com.afica.wallpaper.utils.SpManager
+import com.afica.wallpaper.utils.Utils
+
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.ump.ConsentDebugSettings
@@ -44,8 +49,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     @Inject
     lateinit var spManager: SpManager
 
-
-    private var isTimeOut = true
     var isGoToMain = false
 
     @SplashAdInter
@@ -57,6 +60,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     lateinit var splashHighInterAdManager: AdmobInterAdManager
     private var isMobileAdsInitializeCalled = AtomicBoolean(false)
     private lateinit var consentInformation: ConsentInformation
+    private var isTimeOut = true
 
     @AppOpenAd
     @Inject
@@ -87,8 +91,33 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     override fun initViews() {
         isGoToMain = false
+
+        FirebaseConfigManager.instance().fetch(onFetchComplete = {
+            checkConnection()
+        })
+    }
+
+    private fun firstInit() {
         initUMP()
         runProgress()
+    }
+
+    private fun checkConnection() {
+        if (Utils.isConnected(this)) {
+            firstInit()
+        } else {
+            Utils.showAlertDialog(this,
+                resources.getString(R.string.network_error), resources.getString(R.string.network_error_message),
+                resources.getString(R.string.try_again), resources.getString(R.string.exit),
+                false,
+                { dialog, _ ->
+                    dialog.dismiss()
+                    checkConnection()
+                }) { dialog: DialogInterface, _: Int ->
+                dialog.dismiss()
+                finish()
+            }
+        }
     }
 
     private fun initUMP() {
@@ -154,7 +183,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                         showInterAds(splashInterAdManager, isEnable)
                     }
                 }
-//                goToMainScreen()
             })
         }
         progressAnimator?.start()
@@ -262,5 +290,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                 viewBinding.adView.isVisible = false
             })
     }
+
+
+
 
 }
