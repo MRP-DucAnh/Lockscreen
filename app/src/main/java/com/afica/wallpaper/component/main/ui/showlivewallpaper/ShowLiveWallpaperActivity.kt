@@ -11,6 +11,8 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.core.view.isVisible
+import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
@@ -20,6 +22,7 @@ import com.afica.wallpaper.databinding.ActivityShowLiveWallpaperBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService
 import com.google.android.exoplayer2.ExoPlayer
+import com.nth.adslib.BannerAdmobManager
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -97,6 +100,21 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
         }
     }
 
+    private fun initBannerAd() {
+        val bannerView = viewBinding.adView.getBannerView()
+        BannerAdmobManager.loadAdMobAds(this,
+            bannerView,
+            firebaseConfigManager.adConfig.enableBannerSplashAllScreen,
+            BuildConfig.banner_all, false,
+            onLoadSuccess = {
+                viewBinding.adView.isVisible = true
+                viewBinding.adView.setShowAd()
+            },
+            onLoadFail = {
+                viewBinding.adView.isVisible = false
+            })
+    }
+
     override fun onStop() {
         super.onStop()
         viewModel.player.value?.pause()
@@ -109,8 +127,10 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
 
     override fun onResume() {
         super.onResume()
+        initBannerAd()
         viewModel.player.value?.playWhenReady = true  // Tiếp tục phát khi quay lại
     }
+
 
 
 }

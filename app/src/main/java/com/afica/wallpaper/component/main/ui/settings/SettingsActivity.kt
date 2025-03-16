@@ -15,6 +15,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
@@ -23,6 +24,7 @@ import com.afica.wallpaper.component.language.LanguageActivity
 import com.afica.wallpaper.databinding.ActivitySettingsBinding
 import com.afica.wallpaper.utils.Constant
 import com.afica.wallpaper.utils.dialog.DialogManager
+import com.nth.adslib.BannerAdmobManager
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -136,6 +138,26 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
         viewModel.settingsItems.observe(this) { items ->
             settingsAdapter.setData(ArrayList(items))
         }
+    }
+
+    private fun initBannerAd() {
+        val bannerView = viewBinding.adView.getBannerView()
+        BannerAdmobManager.loadAdMobAds(this,
+            bannerView,
+            firebaseConfigManager.adConfig.enableBannerSplashAllScreen,
+            BuildConfig.banner_all, false,
+            onLoadSuccess = {
+                viewBinding.adView.isVisible = true
+                viewBinding.adView.setShowAd()
+            },
+            onLoadFail = {
+                viewBinding.adView.isVisible = false
+            })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        initBannerAd()
     }
 
 

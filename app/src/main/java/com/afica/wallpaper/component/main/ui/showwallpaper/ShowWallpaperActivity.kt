@@ -9,7 +9,9 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.core.content.FileProvider
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.data.database.AppMemmory
@@ -18,6 +20,7 @@ import com.afica.wallpaper.utils.shareimg.ImageUtils
 import com.afica.wallpaper.utils.shareimg.ImageUtils.shareImage
 import com.afica.wallpaper.utils.wallpaperhelper.WallpaperHelper
 import com.bumptech.glide.Glide
+import com.nth.adslib.BannerAdmobManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -183,6 +186,26 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
                 Toast.LENGTH_SHORT
             ).show()
         }
+    }
+
+    private fun initBannerAd() {
+        val bannerView = viewBinding.adView.getBannerView()
+        BannerAdmobManager.loadAdMobAds(this,
+            bannerView,
+            firebaseConfigManager.adConfig.enableBannerSplashAllScreen,
+            BuildConfig.banner_all, false,
+            onLoadSuccess = {
+                viewBinding.adView.isVisible = true
+                viewBinding.adView.setShowAd()
+            },
+            onLoadFail = {
+                viewBinding.adView.isVisible = false
+            })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        initBannerAd()
     }
 
 

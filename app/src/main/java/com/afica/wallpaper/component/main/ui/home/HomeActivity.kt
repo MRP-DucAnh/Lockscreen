@@ -12,6 +12,8 @@ import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.core.view.isVisible
+import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
@@ -30,6 +32,7 @@ import com.fondesa.kpermissions.allGranted
 import com.fondesa.kpermissions.anyPermanentlyDenied
 import com.fondesa.kpermissions.anyShouldShowRationale
 import com.nth.adslib.AdmobInterAdManager
+import com.nth.adslib.BannerAdmobManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -237,6 +240,26 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
 
     private fun startShowLiveWallpaperActivity() {
         startActivity(Intent(this@HomeActivity, ShowLiveWallpaperActivity::class.java))
+    }
+
+    private fun initBannerAd() {
+        val bannerView = viewBinding.adView.getBannerView()
+        BannerAdmobManager.loadAdMobAds(this,
+            bannerView,
+            firebaseConfigManager.adConfig.enableBannerSplashAllScreen,
+            BuildConfig.banner_all, false,
+            onLoadSuccess = {
+                viewBinding.adView.isVisible = true
+                viewBinding.adView.setShowAd()
+            },
+            onLoadFail = {
+                viewBinding.adView.isVisible = false
+            })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        initBannerAd()
     }
 
 

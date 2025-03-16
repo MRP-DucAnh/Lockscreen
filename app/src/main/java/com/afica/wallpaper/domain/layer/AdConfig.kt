@@ -14,11 +14,12 @@ data class AdConfig(
     @SerializedName("app_open") @Expose var enableAppOpen: Boolean = true,
     @SerializedName("inter_home") @Expose var enableInterHome: Boolean = true,
     @SerializedName("banner_splash") @Expose var enableBannerSplash: Boolean = true,
+    @SerializedName("banner_splash_all_screen") @Expose var enableBannerSplashAllScreen: Boolean = true,
     @SerializedName("collapsible_home") @Expose var enableCollapsibleHome: Boolean = true,
-    @SerializedName("collapsible_year") @Expose var enableCollapsibleYear: Boolean = true,
-    @SerializedName("collapsible_week") @Expose var enableCollapsibleWeek: Boolean = true,
-    @SerializedName("collapsible_day") @Expose var enableCollapsibleDay: Boolean = true,
-    @SerializedName("collapsible_reminder") @Expose var enableCollapsibleReminder: Boolean = true,
+//    @SerializedName("collapsible_year") @Expose var enableCollapsibleYear: Boolean = true,
+//    @SerializedName("collapsible_week") @Expose var enableCollapsibleWeek: Boolean = true,
+//    @SerializedName("collapsible_day") @Expose var enableCollapsibleDay: Boolean = true,
+//    @SerializedName("collapsible_reminder") @Expose var enableCollapsibleReminder: Boolean = true,
     @SerializedName("collapsible_event") @Expose var enableCollapsibleEvent: Boolean = true,
     @SerializedName("native_full_screen") @Expose var enableNativeFullscreen: Boolean = true
 )
