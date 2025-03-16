@@ -23,7 +23,9 @@ import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.language.LanguageActivity
 import com.afica.wallpaper.databinding.ActivitySettingsBinding
 import com.afica.wallpaper.utils.Constant
+import com.afica.wallpaper.utils.Logger
 import com.afica.wallpaper.utils.dialog.DialogManager
+import com.google.android.ump.UserMessagingPlatform
 import com.nth.adslib.BannerAdmobManager
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -73,7 +75,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
                     openShareApp()
                 }
                 4->{
-
+                    showPolicySetting()
                 }
                 5->{
                     openUrl(Constant.URL_PRIVACY_POLICY)
@@ -82,6 +84,12 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
 
         }
 
+    }
+
+    private fun showPolicySetting() {
+        UserMessagingPlatform.showPrivacyOptionsForm(this) { formError ->
+            Logger.e("${formError?.errorCode} -- ${formError?.message}")
+        }
     }
 
     private fun openPlayStore() {
