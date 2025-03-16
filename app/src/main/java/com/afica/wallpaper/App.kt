@@ -5,7 +5,9 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Bundle
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import com.afica.wallpaper.component.splash.SplashActivity
 import com.afica.wallpaper.di.AppOpenAd
@@ -20,7 +22,8 @@ import javax.inject.Singleton
 
 @HiltAndroidApp
 @Singleton
-class App : Application() {
+class App : Application(),Application.ActivityLifecycleCallbacks,
+    LifecycleObserver {
     @Inject
     lateinit var spManager: SpManager
 
@@ -65,4 +68,30 @@ class App : Application() {
             }
         }
     }
+
+    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
+
+    }
+
+    override fun onActivityStarted(activity: Activity) {
+        if (!appOpenAdManager.isShowingAd) {
+            currentActivity = activity
+        }
+    }
+
+    override fun onActivityResumed(activity: Activity) {
+    }
+
+    override fun onActivityPaused(activity: Activity) {
+    }
+
+    override fun onActivityStopped(activity: Activity) {
+    }
+
+    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {
+    }
+
+    override fun onActivityDestroyed(activity: Activity) {
+    }
+
 }
