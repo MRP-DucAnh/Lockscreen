@@ -63,6 +63,8 @@ class SpManager(private val preferences: SharedPreferences) {
         editor.apply()
     }
 
+    fun getBoolean(key: String, defaultValue: Boolean): Boolean = preferences.getBoolean(key, defaultValue)
+
 
 
 }

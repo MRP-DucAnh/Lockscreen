@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import com.afica.wallpaper.BuildConfig
 import androidx.preference.PreferenceManager
 import androidx.room.Room
+import com.afica.wallpaper.utils.FirebaseConfigManager
 import com.afica.wallpaper.utils.SpManager
 import com.nth.adslib.AdmobInterAdManager
 import com.nth.adslib.AppOpenAdManager
@@ -54,6 +55,12 @@ object AppModule {
     @Provides
     fun provideHomeAdInterManager(@ApplicationContext context: Context): AdmobInterAdManager {
         return AdmobInterAdManager(BuildConfig.inter_home, context = context, true)
+    }
+
+    @Provides
+    @Singleton
+    fun provideFirebaseConfigManager(): FirebaseConfigManager {
+        return FirebaseConfigManager()
     }
 
 
