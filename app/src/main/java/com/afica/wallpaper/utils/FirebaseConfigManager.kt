@@ -30,6 +30,7 @@ class FirebaseConfigManager {
                 Logger.e("load config success")
                 FirebaseRemoteConfig.getInstance().activate()
                 isReview = FirebaseRemoteConfig.getInstance().getBoolean(KEY_IS_REVIEW)
+                Logger.e("FirebaseConfigManager : $isReview")
                 val json = FirebaseRemoteConfig.getInstance().getString(KEY_ADS_STATUS_ENABLE)
                 Logger.e("FirebaseConfigManager : $json")
                 if (json.isEmpty()) {
