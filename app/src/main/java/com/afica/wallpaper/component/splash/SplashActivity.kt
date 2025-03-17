@@ -6,6 +6,7 @@ import android.content.Intent
 import android.util.Log
 import androidx.core.animation.addListener
 import androidx.core.view.isVisible
+import com.afica.wallpaper.App
 import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
@@ -45,6 +46,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private val delayTime = 5000L
     private var delayTimeToNextScreen = 4000L
+//    @Inject
+//    lateinit var remoteHelper: FirebaseConfigManager
 
     @Inject
     lateinit var spManager: SpManager
@@ -61,10 +64,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private var isMobileAdsInitializeCalled = AtomicBoolean(false)
     private lateinit var consentInformation: ConsentInformation
     private var isTimeOut = true
-
-    @AppOpenAd
-    @Inject
-    lateinit var appOpenAdManager: AppOpenAdManager
 
     override fun provideViewBinding(): ActivitySplashBinding =
         ActivitySplashBinding.inflate(layoutInflater)
@@ -270,9 +269,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     //load on ads open resume
     private fun loadAppOpenAd() {
-        appOpenAdManager.loadAd(this, true, loadFail = {
-
-        })
+        App.instance?.appOpenAdManager?.loadAd(this, firebaseConfigManager.adConfig.enableAppOpen)
     }
 
     //load banner ads (banner_splash)
