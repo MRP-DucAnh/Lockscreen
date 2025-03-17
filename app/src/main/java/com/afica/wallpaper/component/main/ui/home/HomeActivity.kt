@@ -99,27 +99,44 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
 
         viewBinding.apply {
             importBtn.setOnClickListener {
-                imagePicker.pickImage { imagePath ->
-                    AppMemmory.currentImagePath = imagePath
-                    showInterAd(
-                        mInterAdManager,
-                        firebaseConfigManager.adConfig.enableInterHome,
-                        action = { startShowWallpaperActivity() },
-                        dismiss = { startShowWallpaperActivity() }
-                    )
-                }
+                showInterAd(
+                    mInterAdManager,
+                    firebaseConfigManager.adConfig.enableInterHome,
+                    action = {
+                        imagePicker.pickImage { imagePath ->
+                            AppMemmory.currentImagePath = imagePath
+                            startShowWallpaperActivity()
+                        }
+                    },
+                    dismiss = {
+                        imagePicker.pickImage { imagePath ->
+                            AppMemmory.currentImagePath = imagePath
+                            startShowWallpaperActivity()
+                        }
+                    }
+                )
+
             }
 
             importLiveBtn.setOnClickListener {
-                videoPicker.pickVideo { videoPath ->
-                    AppMemmory.currentVideoPath = videoPath
-                    showInterAd(
-                        mInterAdManager,
-                        firebaseConfigManager.adConfig.enableInterHome,
-                        action = { startShowLiveWallpaperActivity() },
-                        dismiss = { startShowLiveWallpaperActivity() }
-                    )
-                }
+                showInterAd(
+                    mInterAdManager,
+                    firebaseConfigManager.adConfig.enableInterHome,
+                    action = {
+                        videoPicker.pickVideo { videoPath ->
+                            AppMemmory.currentVideoPath = videoPath
+                            startShowLiveWallpaperActivity()
+                        }
+                    },
+                    dismiss = {
+                        videoPicker.pickVideo { videoPath ->
+                            AppMemmory.currentVideoPath = videoPath
+                            startShowLiveWallpaperActivity()
+                        }
+                    }
+                )
+
+
             }
         }
 
