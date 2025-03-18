@@ -27,7 +27,7 @@ android {
         applicationId = "com.sorapop.lockscreenios.widgets"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
+        versionCode = 3
         versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -43,6 +43,16 @@ android {
 
     }
 
+    signingConfigs {
+        create("release"){
+            storeFile = file("key/lockscreen.jks")
+            storePassword = "Affica123456"
+            keyAlias = "Affica"
+            keyPassword = "Affica123456"
+        }
+    }
+
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -50,9 +60,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs["release"]
         }
 
         debug {
+
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -67,14 +79,6 @@ android {
         }
     }
 
-    signingConfigs {
-        create("release"){
-            storeFile = file("key/lockscreen.jks")
-            storePassword = "Affica123456"
-            keyAlias = "Affica"
-            keyPassword = "Affica123456"
-        }
-    }
 
     buildFeatures {
         compose = false

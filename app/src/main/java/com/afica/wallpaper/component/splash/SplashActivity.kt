@@ -44,7 +44,7 @@ import kotlin.concurrent.schedule
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private var progressAnimator: ValueAnimator? = null
 
-    private val delayTime = 5000L
+    private val delayTime = 30000L
     private var delayTimeToNextScreen = 4000L
 //    @Inject
 //    lateinit var remoteHelper: FirebaseConfigManager
@@ -210,9 +210,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         MobileAds.initialize(this)
         val configuration = RequestConfiguration.Builder().build()
         MobileAds.setRequestConfiguration(configuration)
+        initBannerAd()
         loadSplashHighInter()
         loadLanguageNativeAd()
-        initBannerAd()
+
         loadAppOpenAd()
     }
 
