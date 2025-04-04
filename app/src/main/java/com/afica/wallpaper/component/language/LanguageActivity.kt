@@ -111,10 +111,10 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     private fun initNativeAd() {
         NativeAdsUtils.nativeLanguage1LiveData.observe(this) {
             if (it != null) {
-                viewBinding.nativeAdView3.setNativeAd(it)
-                viewBinding.nativeAdView3.isVisible = true
+                viewBinding.nativeAdView1.setNativeAd(it)
+                viewBinding.nativeAdView1.isVisible = true
             } else {
-                viewBinding.nativeAdView3.isVisible = false
+                viewBinding.nativeAdView1.isVisible = false
             }
         }
     }

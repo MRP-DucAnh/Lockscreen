@@ -22,6 +22,8 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
     lateinit var spManager: SpManager
 
     private val viewModel: OnboardViewModel by viewModels()
+    private val onBoardingAdapter = OnBoardingAdapter()
+
 
     override fun provideViewBinding(): ActivityOnboardBinding {
         return ActivityOnboardBinding.inflate(layoutInflater)
@@ -36,19 +38,21 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
             }
         })
     }
-
+    override fun initData() {
+        viewModel.getListOnBoarding()
+    }
 
     override fun initViews() {
         super.initViews()
-        val adapter = OnboardPagerAdapter(this)
-        viewBinding.viewPager.adapter = adapter
+//        val adapter = OnboardPagerAdapter(this)
+        viewBinding.viewPager.adapter = onBoardingAdapter
 
         // Kết nối ViewPager2 với DotsIndicator
         viewBinding.dotsIndicator.attachTo(viewBinding.viewPager)
 
         viewBinding.nextBtn.setOnClickListener {
             val nextPosition = viewModel.currentOnboard + 1
-            if (nextPosition < adapter.itemCount) {
+            if (nextPosition < onBoardingAdapter.itemCount) {
                 viewModel.setCurrent(nextPosition)
                 viewBinding.viewPager.currentItem = nextPosition
             } else {
@@ -65,12 +69,21 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
         // Lắng nghe sự thay đổi của ViewPager2
         setViewPagerListener()
 
-
+//        NativeAdsUtils.nativeFullScreen2fLiveData.observe(this) { nativeAd ->
+//            val fragment = getFragmentByPosition(2) // Lấy fragment thứ 3
+//            fragment?.setNativeAd(nativeAd) // Gửi quảng cáo vào Fragment
+////            fragment?.showNativeFullScreenAd(true) // Hiển thị quảng cáo
+//        }
     }
 
 
     override fun initObserver() {
         super.initObserver()
+        viewModel.listOnBoardingLiveData.observe(this) {
+            onBoardingAdapter.setData(ArrayList(it))
+            initNativeFullScreen2f()
+        }
+
         viewModel.currentOnboardScreenLive.observe(this) { position ->
 //            initMultiNativeAd(position) //gắn quảng cáo
             when (position) {
@@ -114,6 +127,24 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
 
         }
 
+
+
+    }
+
+    private fun initNativeFullScreen2f() {
+        NativeAdsUtils.nativeFullScreen2fLiveData.observe(this) {
+            if (it != null) {
+                onBoardingAdapter.setNativeAd(it)
+            } else {
+                initNativeFullScreen()
+            }
+        }
+    }
+
+    private fun initNativeFullScreen() {
+        NativeAdsUtils.nativeFullScreenLiveData.observe(this) {
+            onBoardingAdapter.setNativeAd(it)
+        }
     }
 
     private fun hideViewsForFullScreenAds(hide: Boolean) {
@@ -173,6 +204,8 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
             }
         }
     }
+
+
 
 
 

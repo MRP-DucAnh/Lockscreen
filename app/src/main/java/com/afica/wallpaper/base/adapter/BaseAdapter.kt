@@ -27,6 +27,8 @@ abstract class BaseAdapter<T, V : ViewBinding> :
         binData(holder.item, dataSet[position])
     }
 
+
+
     open fun setData(listItem: ArrayList<T>) {
         dataSet.clear()
         dataSet.addAll(listItem)

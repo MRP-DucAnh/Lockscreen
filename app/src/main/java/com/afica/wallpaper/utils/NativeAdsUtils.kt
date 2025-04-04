@@ -23,7 +23,7 @@ object NativeAdsUtils {
 
 
     fun loadNativeLanguage1(context: Context, isEnable: Boolean, isSecond: Boolean) {
-        val idAds = if (isSecond) BuildConfig.native_language_1_1 else BuildConfig.native_language_1_2
+        val idAds = if (isSecond) BuildConfig.native_language_2_1 else BuildConfig.native_language_1_1
 //        val idAds = BuildConfig.native_language_1_1
         NativeAdmobManager.loadAdMobAds(context,
             isEnable,
@@ -37,7 +37,7 @@ object NativeAdsUtils {
     }
 
     fun loadNativeLanguage2(context: Context, isEnable: Boolean, isSecond: Boolean) {
-        val idAds = if (isSecond) BuildConfig.native_language_2_1 else BuildConfig.native_language_2_2
+        val idAds = if (isSecond) BuildConfig.native_language_2_2 else BuildConfig.native_language_1_2
 //        val idAds =  BuildConfig.native_language_1_2
         NativeAdmobManager.loadAdMobAds(context,
             isEnable,
@@ -52,7 +52,7 @@ object NativeAdsUtils {
 
 
     fun loadNativeOnBoarding1(context: Context, isEnable: Boolean, isSecond: Boolean) {
-        val idAds = if (isSecond) BuildConfig.native_onboarding1_1 else BuildConfig.native_onboarding_2_1
+        val idAds = if (isSecond) BuildConfig.native_onboarding_2_1 else BuildConfig.native_onboarding1_1
         NativeAdmobManager.loadAdMobAds(context,
             isEnable,
             idAds,
@@ -65,7 +65,7 @@ object NativeAdsUtils {
     }
 
     fun loadNativeOnBoarding2(context: Context, isEnable: Boolean, isSecond: Boolean) {
-        val idAds = if (isSecond) BuildConfig.native_onboarding1_2 else BuildConfig.native_onboarding_2_2
+        val idAds = if (isSecond) BuildConfig.native_onboarding_2_2 else BuildConfig.native_onboarding1_2
         NativeAdmobManager.loadAdMobAds(context,
             isEnable,
             idAds,
